@@ -1,0 +1,2474 @@
+<!DOCTYPE html>
+<html lang="en" class="dark"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raster Drawing &amp; Frame-Buffer Visualiser Lab</title>
+  <!-- Tailwind CSS CDN -->
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <script>
+    window.tailwind = window.tailwind || {};
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: {
+              850: '#151e2e',
+              900: '#0f172a',
+              950: '#090d16',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar for technical workstation feel */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    canvas {
+      image-rendering: pixelated;
+      cursor: crosshair;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono, monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.top-0{top:0px}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.col-span-2{grid-column:span 2 / span 2}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-3{margin-bottom:0.75rem}.mr-1{margin-right:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1\.5{margin-top:0.375rem}.mt-3{margin-top:0.75rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.aspect-square{aspect-ratio:1 / 1}.h-10{height:2.5rem}.h-2{height:0.5rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-full{height:100%}.h-0\.5{height:0.125rem}.max-h-\[210px\]{max-height:210px}.max-h-\[460px\]{max-height:460px}.max-h-\[680px\]{max-height:680px}.min-h-\[500px\]{min-height:500px}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-2{width:0.5rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-full{width:100%}.max-w-\[1600px\]{max-width:1600px}.max-w-\[560px\]{max-width:560px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.list-inside{list-style-position:inside}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:0.125rem}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-800 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(30 41 59 / var(--tw-divide-opacity, 1))}.divide-slate-800\/60 > :not([hidden]) ~ :not([hidden]){border-color:rgb(30 41 59 / 0.6)}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-0{border-width:0px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.border-blue-500\/30{border-color:rgb(59 130 246 / 0.3)}.border-cyan-500\/30{border-color:rgb(6 182 212 / 0.3)}.border-cyan-500\/40{border-color:rgb(6 182 212 / 0.4)}.border-cyan-500\/50{border-color:rgb(6 182 212 / 0.5)}.border-cyan-500\/60{border-color:rgb(6 182 212 / 0.6)}.border-emerald-500\/20{border-color:rgb(16 185 129 / 0.2)}.border-emerald-500\/30{border-color:rgb(16 185 129 / 0.3)}.border-emerald-500\/40{border-color:rgb(16 185 129 / 0.4)}.border-purple-500\/30{border-color:rgb(168 85 247 / 0.3)}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-teal-500\/30{border-color:rgb(20 184 166 / 0.3)}.bg-amber-400\/20{background-color:rgb(251 191 36 / 0.2)}.bg-blue-500\/20{background-color:rgb(59 130 246 / 0.2)}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238 / var(--tw-bg-opacity, 1))}.bg-cyan-500\/15{background-color:rgb(6 182 212 / 0.15)}.bg-cyan-500\/20{background-color:rgb(6 182 212 / 0.2)}.bg-cyan-600\/20{background-color:rgb(8 145 178 / 0.2)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/10{background-color:rgb(16 185 129 / 0.1)}.bg-emerald-600\/20{background-color:rgb(5 150 105 / 0.2)}.bg-emerald-950\/30{background-color:rgb(2 44 34 / 0.3)}.bg-purple-950\/30{background-color:rgb(59 7 100 / 0.3)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-850{--tw-bg-opacity:1;background-color:rgb(21 30 46 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}.bg-slate-900\/95{background-color:rgb(15 23 42 / 0.95)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(9 13 22 / var(--tw-bg-opacity, 1))}.bg-slate-950\/50{background-color:rgb(9 13 22 / 0.5)}.bg-slate-950\/60{background-color:rgb(9 13 22 / 0.6)}.bg-slate-950\/70{background-color:rgb(9 13 22 / 0.7)}.bg-slate-950\/80{background-color:rgb(9 13 22 / 0.8)}.bg-slate-950\/90{background-color:rgb(9 13 22 / 0.9)}.bg-teal-950\/30{background-color:rgb(4 47 46 / 0.3)}.bg-transparent{background-color:transparent}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-cyan-500{--tw-gradient-from:#06b6d4 var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 182 212 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-slate-950{--tw-gradient-from:#090d16 var(--tw-gradient-from-position);--tw-gradient-to:rgb(9 13 22 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-blue-600{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.to-slate-900{--tw-gradient-to:#0f172a var(--tw-gradient-to-position)}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pb-3{padding-bottom:0.75rem}.pt-1{padding-top:0.25rem}.pt-3{padding-top:0.75rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:JetBrains Mono, monospace}.font-sans{font-family:Inter, sans-serif}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-300\/90{color:rgb(252 211 77 / 0.9)}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-blue-300{--tw-text-opacity:1;color:rgb(147 197 253 / var(--tw-text-opacity, 1))}.text-cyan-200\/70{color:rgb(165 243 252 / 0.7)}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238 / var(--tw-text-opacity, 1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-emerald-400\/80{color:rgb(52 211 153 / 0.8)}.text-purple-200{--tw-text-opacity:1;color:rgb(233 213 255 / var(--tw-text-opacity, 1))}.text-purple-300{--tw-text-opacity:1;color:rgb(216 180 254 / var(--tw-text-opacity, 1))}.text-purple-400{--tw-text-opacity:1;color:rgb(192 132 252 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(9 13 22 / var(--tw-text-opacity, 1))}.text-teal-200{--tw-text-opacity:1;color:rgb(153 246 228 / var(--tw-text-opacity, 1))}.text-teal-300{--tw-text-opacity:1;color:rgb(94 234 212 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.accent-amber-400{accent-color:#fbbf24}.accent-cyan-400{accent-color:#22d3ee}.accent-cyan-500{accent-color:#06b6d4}.accent-emerald-500{accent-color:#10b981}.accent-purple-500{accent-color:#a855f7}.accent-teal-500{accent-color:#14b8a6}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-cyan-500\/20{--tw-shadow-color:rgb(6 182 212 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.selection\:bg-cyan-500 *::selection{--tw-bg-opacity:1;background-color:rgb(6 182 212 / var(--tw-bg-opacity, 1))}.selection\:text-slate-950 *::selection{--tw-text-opacity:1;color:rgb(9 13 22 / var(--tw-text-opacity, 1))}.selection\:bg-cyan-500::selection{--tw-bg-opacity:1;background-color:rgb(6 182 212 / var(--tw-bg-opacity, 1))}.selection\:text-slate-950::selection{--tw-text-opacity:1;color:rgb(9 13 22 / var(--tw-text-opacity, 1))}.hover\:border-rose-700\/60:hover{border-color:rgb(190 18 60 / 0.6)}.hover\:border-slate-600:hover{--tw-border-opacity:1;border-color:rgb(71 85 105 / var(--tw-border-opacity, 1))}.hover\:bg-cyan-600\/30:hover{background-color:rgb(8 145 178 / 0.3)}.hover\:bg-emerald-600\/30:hover{background-color:rgb(5 150 105 / 0.3)}.hover\:bg-rose-950\/70:hover{background-color:rgb(76 5 25 / 0.7)}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800\/60:hover{background-color:rgb(30 41 59 / 0.6)}.hover\:from-cyan-400:hover{--tw-gradient-from:#22d3ee var(--tw-gradient-from-position);--tw-gradient-to:rgb(34 211 238 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-blue-500:hover{--tw-gradient-to:#3b82f6 var(--tw-gradient-to-position)}.hover\:text-rose-300:hover{--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-cyan-500:focus{--tw-border-opacity:1;border-color:rgb(6 182 212 / var(--tw-border-opacity, 1))}.focus\:border-emerald-500:focus{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.focus\:border-purple-500:focus{--tw-border-opacity:1;border-color:rgb(168 85 247 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width: 640px){.sm\:inline-block{display:inline-block}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:p-4{padding:1rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 768px){.md\:w-auto{width:auto}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width: 1024px){.lg\:col-span-12{grid-column:span 12 / span 12}.lg\:col-span-4{grid-column:span 4 / span 4}.lg\:col-span-8{grid-column:span 8 / span 8}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}}@media (min-width: 1280px){.xl\:col-span-3{grid-column:span 3 / span 3}.xl\:col-span-4{grid-column:span 4 / span 4}.xl\:col-span-5{grid-column:span 5 / span 5}}</style></head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col selection:bg-cyan-500 selection:text-slate-950">
+
+  <!-- TOP NAVIGATION / HEADER -->
+  <header class="bg-slate-900/90 border-b border-slate-800 px-4 py-3 sticky top-0 z-30 backdrop-blur-md">
+    <div class="max-w-[1600px] mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 shrink-0">
+          <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16M8 4v16M12 4v16M16 4v16"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">Raster Drawing &amp; Frame-Buffer Visualiser</h1>
+            <span class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-mono font-semibold bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 rounded-full">CG LAB v2.4</span>
+          </div>
+          <p class="text-xs text-slate-400">Scan-Conversion Algorithms, Decision Parameter Trace &amp; VRAM Architecture Inspector</p>
+        </div>
+      </div>
+
+      <!-- Quick Built-in Test Case Presets Bar -->
+      <div class="flex flex-wrap items-center gap-1.5 w-full md:w-auto">
+        <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mr-1">Test Cases:</span>
+        <button onclick="loadPreset(1)" class="preset-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition" title="Test 1: Shallow positive slope (2,3) to (18,10)">
+          T1: Shallow +
+        </button>
+        <button onclick="loadPreset(2)" class="preset-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition" title="Test 2: Steep positive slope (4,2) to (11,22)">
+          T2: Steep +
+        </button>
+        <button onclick="loadPreset(3)" class="preset-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition" title="Test 3: Negative slope comparison (3,20) to (21,6)">
+          T3: Negative -
+        </button>
+        <button onclick="loadPreset(4)" class="preset-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition" title="Test 4: Horizontal Edge Case (3,12) to (22,12)">
+          T4: Horizontal
+        </button>
+        <button onclick="loadPreset(5)" class="preset-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-purple-300 border border-slate-700 transition" title="Test 5: Midpoint Circle Center (16,16), R=9">
+          T5: Circle R=9
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE GRID -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+    <!-- LEFT COLUMN: CONTROLS & PARAMETERS (3 cols on xl, 4 on lg) -->
+    <section class="lg:col-span-4 xl:col-span-3 flex flex-col gap-4">
+      
+      <!-- Algorithm & Primitive Selector Card -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">1. Algorithm &amp; Primitive</h2>
+          <span id="activeAlgoBadge" class="text-[11px] font-mono px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">Scanline Polygon</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2" id="algoSelector">
+          <button data-algo="point" onclick="selectAlgorithm('point')" class="algo-btn p-2.5 rounded-xl border text-left transition flex flex-col gap-0.5 bg-slate-850 border-slate-800 hover:border-slate-600">
+            <span class="text-xs font-semibold text-white">Point</span>
+            <span class="text-[10px] text-slate-400">Single Pixel Plot</span>
+          </button>
+
+          <button data-algo="dda" onclick="selectAlgorithm('dda')" class="algo-btn p-2.5 rounded-xl border text-left transition flex flex-col gap-0.5 bg-slate-850 border-slate-800 hover:border-slate-600">
+            <span class="text-xs font-semibold text-white">DDA Line</span>
+            <span class="text-[10px] text-slate-400">Floating Increment</span>
+          </button>
+
+          <button data-algo="bresenham" onclick="selectAlgorithm('bresenham')" class="algo-btn p-2.5 rounded-xl border text-left transition flex flex-col gap-0.5 bg-slate-850 border-slate-800 hover:border-slate-600">
+            <span class="text-xs font-semibold text-cyan-300">Bresenham Line</span>
+            <span class="text-[10px] text-cyan-200/70">Integer Decision pₖ</span>
+          </button>
+
+          <button data-algo="compare" onclick="selectAlgorithm('compare')" class="algo-btn p-2.5 rounded-xl border text-left transition flex flex-col gap-0.5 bg-slate-850 border-slate-800 hover:border-slate-600">
+            <span class="text-xs font-semibold text-amber-300">Compare Lines</span>
+            <span class="text-[10px] text-slate-400">DDA vs Bresenham</span>
+          </button>
+
+          <button data-algo="circle" onclick="selectAlgorithm('circle')" class="algo-btn p-2.5 rounded-xl border text-left transition flex flex-col gap-0.5 bg-slate-850 border-slate-800 hover:border-slate-600">
+            <span class="text-xs font-semibold text-purple-300">Midpoint Circle</span>
+            <span class="text-[10px] text-slate-400">8-Way Symmetry</span>
+          </button>
+
+          <button data-algo="rectangle" onclick="selectAlgorithm('rectangle')" class="algo-btn p-2.5 rounded-xl border text-left transition flex flex-col gap-0.5 bg-slate-850 border-slate-800 hover:border-slate-600">
+            <span class="text-xs font-semibold text-teal-300">Rectangle</span>
+            <span class="text-[10px] text-slate-400">4-Edge + Fill</span>
+          </button>
+
+          <button data-algo="polygon" onclick="selectAlgorithm('polygon')" class="col-span-2 algo-btn p-2.5 rounded-xl border text-left transition flex items-center justify-between bg-cyan-500/15 border-cyan-500/60">
+            <div>
+              <span class="text-xs font-semibold text-emerald-300 block">Multi-Vertex Polygon</span>
+              <span class="text-[10px] text-slate-400">Bresenham Edges + Scanline Fill</span>
+            </div>
+            <span class="text-[10px] font-mono text-emerald-400/80 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">N-Verts</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Coordinate Inputs & Options Card -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">2. Coordinates &amp; Parameters</h2>
+          <span class="text-[10px] text-slate-400">Click grid to set</span>
+        </div>
+
+        <!-- Point / Line / Rectangle Inputs -->
+        <div id="lineInputs" class="grid grid-cols-2 gap-2.5 hidden">
+          <div class="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800">
+            <label id="startCoordLabel" class="block text-[10px] font-mono text-slate-400 mb-1">START (X₁, Y₁)</label>
+            <div class="flex items-center gap-1.5">
+              <input id="x1Input" type="number" value="2" min="0" max="63" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-cyan-500">
+              <input id="y1Input" type="number" value="3" min="0" max="63" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-cyan-500">
+            </div>
+          </div>
+
+          <div id="endCoordBox" class="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800">
+            <label id="endCoordLabel" class="block text-[10px] font-mono text-slate-400 mb-1">END (X₂, Y₂)</label>
+            <div class="flex items-center gap-1.5">
+              <input id="x2Input" type="number" value="18" min="0" max="63" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-cyan-500">
+              <input id="y2Input" type="number" value="10" min="0" max="63" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-cyan-500">
+            </div>
+          </div>
+
+          <!-- Rectangle Fill Toggle (Only shown when Rectangle is selected) -->
+          <div id="rectFillRow" class="col-span-2 items-center justify-between bg-teal-950/30 border border-teal-500/30 px-3 py-2 rounded-xl hidden">
+            <span class="text-xs text-teal-200 font-medium">Scanline Fill Rectangle Interior</span>
+            <input id="rectFillToggle" type="checkbox" checked="" onchange="executeCurrentAlgorithm(false)" class="w-4 h-4 accent-teal-500 rounded cursor-pointer">
+          </div>
+        </div>
+
+        <!-- Circle Inputs (Hidden unless Circle selected) -->
+        <div id="circleInputs" class="hidden grid-cols-2 gap-2.5">
+          <div class="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800">
+            <label class="block text-[10px] font-mono text-slate-400 mb-1">CENTER (Xc, Yc)</label>
+            <div class="flex items-center gap-1.5">
+              <input id="xcInput" type="number" value="16" min="0" max="63" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-purple-500">
+              <input id="ycInput" type="number" value="16" min="0" max="63" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-purple-500">
+            </div>
+          </div>
+          <div class="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800">
+            <label class="block text-[10px] font-mono text-slate-400 mb-1">RADIUS (R)</label>
+            <input id="radiusInput" type="number" value="10" min="1" max="30" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-purple-500">
+          </div>
+          <div class="col-span-2 flex items-center justify-between bg-purple-950/30 border border-purple-500/30 px-3 py-2 rounded-xl">
+            <span class="text-xs text-purple-200 font-medium">Color-Code 8 Octants</span>
+            <input id="octantColorToggle" type="checkbox" checked="" onchange="executeCurrentAlgorithm()" class="w-4 h-4 accent-purple-500 rounded cursor-pointer">
+          </div>
+        </div>
+
+        <!-- Polygon & Rectangle Inputs (Hidden unless Polygon selected) -->
+        <div id="polygonInputs" class="flex-col gap-2 flex">
+          <div class="flex items-center gap-2">
+            <button onclick="setRectPreset()" class="flex-1 py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-emerald-300 border border-slate-700">
+              Load Rectangle
+            </button>
+            <button onclick="setTrianglePreset()" class="flex-1 py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-emerald-300 border border-slate-700">
+              Load Pentagon
+            </button>
+          </div>
+          <div class="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800">
+            <label class="block text-[10px] font-mono text-slate-400 mb-1">VERTICES (x,y per line)</label>
+            <textarea id="polyVerticesInput" rows="3" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs font-mono text-white focus:outline-none focus:border-emerald-500">6,6
+24,6
+27,18
+15,26
+4,16</textarea>
+          </div>
+          <div class="flex items-center justify-between bg-emerald-950/30 border border-emerald-500/30 px-3 py-2 rounded-xl">
+            <span class="text-xs text-emerald-200 font-medium">Scanline Fill Interior</span>
+            <input id="scanlineFillToggle" type="checkbox" checked="" onchange="executeCurrentAlgorithm()" class="w-4 h-4 accent-emerald-500 rounded cursor-pointer">
+          </div>
+        </div>
+
+        <!-- Color & Grid Resolution -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800">
+            <label class="block text-[10px] font-mono text-slate-400 mb-1">PIXEL COLOR</label>
+            <div class="flex items-center gap-2">
+              <input id="colorPicker" type="color" value="#38bdf8" onchange="executeCurrentAlgorithm()" class="w-8 h-7 rounded cursor-pointer bg-transparent border-0">
+              <span id="colorHexLabel" class="text-xs font-mono text-slate-300">#38BDF8</span>
+            </div>
+          </div>
+
+          <div class="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800">
+            <label class="block text-[10px] font-mono text-slate-400 mb-1">GRID RESOLUTION</label>
+            <select id="gridSizeSelect" onchange="changeGridResolution()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs font-mono text-white focus:outline-none focus:border-cyan-500">
+              <option value="24">24 × 24 px</option>
+              <option value="32" selected="">32 × 32 px</option>
+              <option value="48">48 × 48 px</option>
+              <option value="64">64 × 64 px</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button onclick="executeCurrentAlgorithm(false)" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-xs shadow-lg shadow-cyan-500/20 transition flex items-center justify-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+            Plot Instant
+          </button>
+          <button onclick="clearCanvas()" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-rose-950/70 hover:text-rose-300 hover:border-rose-700/60 text-slate-300 font-semibold text-xs border border-slate-700 transition flex items-center justify-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+            Clear Buffer
+          </button>
+        </div>
+
+        <!-- Step-by-Step Playback Controls -->
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-2.5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Step-by-Step Execution</span>
+            <span id="stepCounterLabel" class="text-[11px] font-mono text-cyan-400">Step 88 / 88</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button onclick="resetPlayback()" class="py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-300 border border-slate-700 transition">
+              |&lt; Reset
+            </button>
+            <button id="playPauseBtn" onclick="togglePlayPlayback()" class="py-1.5 px-2 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-xs font-mono text-emerald-300 border border-emerald-500/40 transition">▶ Play</button>
+            <button onclick="stepForward()" class="py-1.5 px-2 rounded-lg bg-cyan-600/20 hover:bg-cyan-600/30 text-xs font-mono text-cyan-300 border border-cyan-500/40 transition">
+              Next &gt;|
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison Legend (Visible especially during Compare or Circle Octants) -->
+      <div id="legendCard" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+        <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-2.5">Visual Raster Legend</h3>
+        <div id="legendContent" class="space-y-2 text-xs text-slate-300">
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded inline-block" style="background:#38bdf8"></span>
+            <span>Rasterized Frame-Buffer Pixel</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-0.5 bg-amber-400 inline-block"></span>
+            <span>Ideal Mathematical Continuous Geometry</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CENTER COLUMN: INTERACTIVE PIXEL GRID CANVAS (5 cols on xl, 8 on lg) -->
+    <section class="lg:col-span-8 xl:col-span-5 flex flex-col gap-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl flex flex-col items-center">
+        
+        <!-- Canvas Top Telemetry Bar -->
+        <div class="w-full flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-800 text-xs font-mono">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-slate-300 font-semibold">FRAME BUFFER DISPLAY</span>
+          </div>
+          <div class="flex items-center gap-3 text-[11px]">
+            <label class="flex items-center gap-1.5 text-slate-400 cursor-pointer">
+              <input id="showIdealToggle" type="checkbox" checked="" onchange="renderGrid()" class="accent-amber-400">
+              Ideal Vector
+            </label>
+            <label class="flex items-center gap-1.5 text-slate-400 cursor-pointer">
+              <input id="showGridLinesToggle" type="checkbox" checked="" onchange="renderGrid()" class="accent-cyan-400">
+              Pixel Grid
+            </label>
+          </div>
+        </div>
+
+        <!-- Responsive Square Canvas Wrapper -->
+        <div id="canvasContainer" class="relative w-full aspect-square max-w-[560px] bg-slate-950 rounded-xl border border-slate-700 overflow-hidden shadow-inner flex items-center justify-center">
+          <canvas id="glCanvas" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0"></canvas>
+          <canvas id="rasterCanvas" class="w-full h-full block" style="position:relative;z-index:1" width="697" height="697"></canvas>
+
+          <!-- Floating Hover Inspector Tooltip -->
+          <div id="hoverTooltip" class="pointer-events-none absolute z-20 bg-slate-900/95 border border-cyan-500/50 rounded-lg px-2.5 py-1.5 text-[11px] font-mono shadow-xl backdrop-blur-sm" style="left: 234.775px; top: 392.8px;">
+            <div class="text-cyan-300 font-bold" id="ttCoord">Pixel (23, 9)</div>
+            <div class="text-slate-300" id="ttColor">Color: RGBA(56, 189, 248, 0.55)</div>
+            <div class="text-amber-300" id="ttAddr">VRAM Offset: 0x0885 (2181 B)</div>
+          </div>
+        </div>
+
+        <!-- Canvas Bottom Telemetry & Click Mode -->
+        <div class="w-full mt-3 pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="text-slate-400 font-mono text-[11px]">Grid Click Sets:</span>
+            <button id="clickTargetStart" onclick="setClickTarget('start')" class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-mono text-[11px]">
+              Start (X₁,Y₁)
+            </button>
+            <button id="clickTargetEnd" onclick="setClickTarget('end')" class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700 font-mono text-[11px]">
+              End (X₂,Y₂)
+            </button>
+          </div>
+          <div id="metricsSummary" class="font-mono text-[11px] text-slate-300">Active Buffer: <span class="text-cyan-400 font-bold">363</span> px</div>
+        </div>
+      </div>
+
+      <!-- Quick Metrics & Comparison Summary Card -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+        <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-3">Rasterization Telemetry &amp; Metrics</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+            <div class="text-[10px] font-mono text-slate-400">PIXELS PLOTTED</div>
+            <div id="statPixels" class="text-base font-mono font-bold text-cyan-400 mt-0.5">363</div>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+            <div class="text-[10px] font-mono text-slate-400">SLOPE (m) / RADIUS</div>
+            <div id="statSlope" class="text-base font-mono font-bold text-amber-400 mt-0.5">5 Verts</div>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+            <div class="text-[10px] font-mono text-slate-400">ARITHMETIC TYPE</div>
+            <div id="statMathType" class="text-xs font-mono font-bold text-emerald-400 mt-1.5">Scanline Int</div>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+            <div class="text-[10px] font-mono text-slate-400">OVERLAP / DIFF</div>
+            <div id="statOverlap" class="text-xs font-mono font-bold text-purple-400 mt-1.5">Closed Poly</div>
+          </div>
+        </div>
+        <h3 style="margin-top:16px" class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-2">Accuracy &amp; Speed (vs ideal shape)</h3>
+        <table class="w-full text-xs font-mono text-center text-slate-300">
+          <thead><tr class="text-slate-400"><th class="text-left">Algorithm</th><th>Pixels</th><th>us / call</th><th>Max error (px)</th><th>Mean error (px)</th></tr></thead>
+          <tbody id="accuracyBody"></tbody>
+        </table>
+        <div id="accuracyNote" class="text-[11px] font-mono text-slate-400 mt-1.5"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: STEP-BY-STEP MATH, COMPARISON & FRAME BUFFER INSPECTOR (4 cols on xl, 12 on lg) -->
+    <section class="lg:col-span-12 xl:col-span-4 flex flex-col gap-4">
+      
+      <!-- Tab Navigation for Right Panel -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-1.5 grid grid-cols-3 gap-1 shadow-xl">
+        <button onclick="switchRightTab('steps')" id="tabBtn-steps" class="right-tab-btn py-2 px-2 rounded-xl text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 transition">
+          Step-by-Step Math
+        </button>
+        <button onclick="switchRightTab('framebuffer')" id="tabBtn-framebuffer" class="right-tab-btn py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition">
+          Frame-Buffer &amp; VRAM
+        </button>
+        <button onclick="switchRightTab('theory')" id="tabBtn-theory" class="right-tab-btn py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition">
+          Algorithm Analysis
+        </button>
+      </div>
+
+      <!-- TAB 1: STEP-BY-STEP CALCULATIONS & DECISION PARAMETER TRACE -->
+      <div id="rightTab-steps" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl flex-1 flex flex-col min-h-[500px]">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">Decision Parameter &amp; Iteration Trace</h3>
+          <span id="formulaBadge" class="text-[11px] font-mono text-cyan-300 bg-slate-950 px-2 py-0.5 rounded border border-slate-800">Edge + Scanline Fill</span>
+        </div>
+
+        <!-- Initial Setup Equations Box -->
+        <div id="mathSetupBox" class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 mb-3 font-mono text-xs text-slate-300 space-y-1">
+        <div class="text-cyan-300">Polygon Vertices (5): (6,6) → (24,6) → (27,18) → (15,26) → (4,16)</div>
+        <div class="text-slate-400">Mode: Boundary Rasterization + Active-Edge Scanline Fill</div>
+      </div>
+
+        <!-- Scrollable Step Table -->
+        <div class="flex-1 overflow-auto border border-slate-800 rounded-xl bg-slate-950/50 max-h-[460px]">
+          <table class="w-full text-left border-collapse font-mono text-[11px]">
+            <thead id="stepTableHead" class="bg-slate-950 text-slate-400 sticky top-0 z-10 border-b border-slate-800">
+          <tr>
+            <th class="p-2">Step</th>
+            <th class="p-2">Phase</th>
+            <th class="p-2 text-emerald-300">Coordinate</th>
+            <th class="p-2">Operation</th>
+          </tr></thead>
+            <tbody id="stepTableBody" class="divide-y divide-slate-800/60 text-slate-200">
+          <tr id="stepRow-0" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">0</td>
+            <td class="p-2 text-slate-300">Edge 1</td>
+            <td class="p-2 font-bold text-emerald-300">(6, 6)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(6,6)→(24,6)</td>
+          </tr>
+          <tr id="stepRow-1" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">1</td>
+            <td class="p-2 text-slate-300">Edge 1</td>
+            <td class="p-2 font-bold text-emerald-300">(7, 6)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(6,6)→(24,6)</td>
+          </tr>
+          <tr id="stepRow-2" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">2</td>
+            <td class="p-2 text-slate-300">Edge 1</td>
+            <td class="p-2 font-bold text-emerald-300">(8, 6)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(6,6)→(24,6)</td>
+          </tr>
+          <tr id="stepRow-3" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">3</td>
+            <td class="p-2 text-slate-300">Edge 1</td>
+            <td class="p-2 font-bold text-emerald-300">(9, 6)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(6,6)→(24,6)</td>
+          </tr>
+          <tr id="stepRow-4" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">4</td>
+            <td class="p-2 text-slate-300">Edge 1</td>
+            <td class="p-2 font-bold text-emerald-300">(10, 6)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(6,6)→(24,6)</td>
+          </tr>
+          <tr id="stepRow-5" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">5</td>
+            <td class="p-2 text-slate-300">Edge 1</td>
+            <td class="p-2 font-bold text-emerald-300">(11, 6)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(6,6)→(24,6)</td>
+          </tr>
+          <tr id="stepRow-6" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">6</td>
+            <td class="p-2 text-slate-300">Edge 1</td>
+            <td class="p-2 font-bold text-emerald-300">(12, 6)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(6,6)→(24,6)</td>
+          </tr>
+          <tr id="stepRow-7" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">7</td>
+            <td class="p-2 text-slate-300">Edge 1</td>
+            <td class="p-2 font-bold text-emerald-300">(13, 6)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(6,6)→(24,6)</td>
+          </tr>
+          <tr id="stepRow-8" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">8</td>
+            <td class="p-2 text-slate-300">Edge 1</td>
+            <td class="p-2 font-bold text-emerald-300">(14, 6)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(6,6)→(24,6)</td>
+          </tr>
+          <tr id="stepRow-9" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">9</td>
+            <td class="p-2 text-slate-300">Edge 1</td>
+            <td class="p-2 font-bold text-emerald-300">(15, 6)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(6,6)→(24,6)</td>
+          </tr>
+          <tr id="stepRow-10" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">10</td>
+            <td class="p-2 text-slate-300">Edge 1</td>
+            <td class="p-2 font-bold text-emerald-300">(16, 6)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(6,6)→(24,6)</td>
+          </tr>
+          <tr id="stepRow-11" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">11</td>
+            <td class="p-2 text-slate-300">Edge 1</td>
+            <td class="p-2 font-bold text-emerald-300">(17, 6)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(6,6)→(24,6)</td>
+          </tr>
+          <tr id="stepRow-12" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">12</td>
+            <td class="p-2 text-slate-300">Edge 1</td>
+            <td class="p-2 font-bold text-emerald-300">(18, 6)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(6,6)→(24,6)</td>
+          </tr>
+          <tr id="stepRow-13" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">13</td>
+            <td class="p-2 text-slate-300">Edge 1</td>
+            <td class="p-2 font-bold text-emerald-300">(19, 6)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(6,6)→(24,6)</td>
+          </tr>
+          <tr id="stepRow-14" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">14</td>
+            <td class="p-2 text-slate-300">Edge 1</td>
+            <td class="p-2 font-bold text-emerald-300">(20, 6)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(6,6)→(24,6)</td>
+          </tr>
+          <tr id="stepRow-15" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">15</td>
+            <td class="p-2 text-slate-300">Edge 1</td>
+            <td class="p-2 font-bold text-emerald-300">(21, 6)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(6,6)→(24,6)</td>
+          </tr>
+          <tr id="stepRow-16" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">16</td>
+            <td class="p-2 text-slate-300">Edge 1</td>
+            <td class="p-2 font-bold text-emerald-300">(22, 6)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(6,6)→(24,6)</td>
+          </tr>
+          <tr id="stepRow-17" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">17</td>
+            <td class="p-2 text-slate-300">Edge 1</td>
+            <td class="p-2 font-bold text-emerald-300">(23, 6)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(6,6)→(24,6)</td>
+          </tr>
+          <tr id="stepRow-18" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">18</td>
+            <td class="p-2 text-slate-300">Edge 1</td>
+            <td class="p-2 font-bold text-emerald-300">(24, 6)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(6,6)→(24,6)</td>
+          </tr>
+          <tr id="stepRow-19" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">19</td>
+            <td class="p-2 text-slate-300">Edge 2</td>
+            <td class="p-2 font-bold text-emerald-300">(24, 6)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(24,6)→(27,18)</td>
+          </tr>
+          <tr id="stepRow-20" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">20</td>
+            <td class="p-2 text-slate-300">Edge 2</td>
+            <td class="p-2 font-bold text-emerald-300">(24, 7)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(24,6)→(27,18)</td>
+          </tr>
+          <tr id="stepRow-21" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">21</td>
+            <td class="p-2 text-slate-300">Edge 2</td>
+            <td class="p-2 font-bold text-emerald-300">(25, 8)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(24,6)→(27,18)</td>
+          </tr>
+          <tr id="stepRow-22" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">22</td>
+            <td class="p-2 text-slate-300">Edge 2</td>
+            <td class="p-2 font-bold text-emerald-300">(25, 9)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(24,6)→(27,18)</td>
+          </tr>
+          <tr id="stepRow-23" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">23</td>
+            <td class="p-2 text-slate-300">Edge 2</td>
+            <td class="p-2 font-bold text-emerald-300">(25, 10)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(24,6)→(27,18)</td>
+          </tr>
+          <tr id="stepRow-24" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">24</td>
+            <td class="p-2 text-slate-300">Edge 2</td>
+            <td class="p-2 font-bold text-emerald-300">(25, 11)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(24,6)→(27,18)</td>
+          </tr>
+          <tr id="stepRow-25" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">25</td>
+            <td class="p-2 text-slate-300">Edge 2</td>
+            <td class="p-2 font-bold text-emerald-300">(26, 12)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(24,6)→(27,18)</td>
+          </tr>
+          <tr id="stepRow-26" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">26</td>
+            <td class="p-2 text-slate-300">Edge 2</td>
+            <td class="p-2 font-bold text-emerald-300">(26, 13)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(24,6)→(27,18)</td>
+          </tr>
+          <tr id="stepRow-27" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">27</td>
+            <td class="p-2 text-slate-300">Edge 2</td>
+            <td class="p-2 font-bold text-emerald-300">(26, 14)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(24,6)→(27,18)</td>
+          </tr>
+          <tr id="stepRow-28" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">28</td>
+            <td class="p-2 text-slate-300">Edge 2</td>
+            <td class="p-2 font-bold text-emerald-300">(26, 15)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(24,6)→(27,18)</td>
+          </tr>
+          <tr id="stepRow-29" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">29</td>
+            <td class="p-2 text-slate-300">Edge 2</td>
+            <td class="p-2 font-bold text-emerald-300">(27, 16)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(24,6)→(27,18)</td>
+          </tr>
+          <tr id="stepRow-30" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">30</td>
+            <td class="p-2 text-slate-300">Edge 2</td>
+            <td class="p-2 font-bold text-emerald-300">(27, 17)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(24,6)→(27,18)</td>
+          </tr>
+          <tr id="stepRow-31" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">31</td>
+            <td class="p-2 text-slate-300">Edge 2</td>
+            <td class="p-2 font-bold text-emerald-300">(27, 18)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(24,6)→(27,18)</td>
+          </tr>
+          <tr id="stepRow-32" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">32</td>
+            <td class="p-2 text-slate-300">Edge 3</td>
+            <td class="p-2 font-bold text-emerald-300">(27, 18)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(27,18)→(15,26)</td>
+          </tr>
+          <tr id="stepRow-33" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">33</td>
+            <td class="p-2 text-slate-300">Edge 3</td>
+            <td class="p-2 font-bold text-emerald-300">(26, 19)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(27,18)→(15,26)</td>
+          </tr>
+          <tr id="stepRow-34" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">34</td>
+            <td class="p-2 text-slate-300">Edge 3</td>
+            <td class="p-2 font-bold text-emerald-300">(25, 19)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(27,18)→(15,26)</td>
+          </tr>
+          <tr id="stepRow-35" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">35</td>
+            <td class="p-2 text-slate-300">Edge 3</td>
+            <td class="p-2 font-bold text-emerald-300">(24, 20)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(27,18)→(15,26)</td>
+          </tr>
+          <tr id="stepRow-36" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">36</td>
+            <td class="p-2 text-slate-300">Edge 3</td>
+            <td class="p-2 font-bold text-emerald-300">(23, 21)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(27,18)→(15,26)</td>
+          </tr>
+          <tr id="stepRow-37" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">37</td>
+            <td class="p-2 text-slate-300">Edge 3</td>
+            <td class="p-2 font-bold text-emerald-300">(22, 21)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(27,18)→(15,26)</td>
+          </tr>
+          <tr id="stepRow-38" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">38</td>
+            <td class="p-2 text-slate-300">Edge 3</td>
+            <td class="p-2 font-bold text-emerald-300">(21, 22)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(27,18)→(15,26)</td>
+          </tr>
+          <tr id="stepRow-39" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">39</td>
+            <td class="p-2 text-slate-300">Edge 3</td>
+            <td class="p-2 font-bold text-emerald-300">(20, 23)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(27,18)→(15,26)</td>
+          </tr>
+          <tr id="stepRow-40" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">40</td>
+            <td class="p-2 text-slate-300">Edge 3</td>
+            <td class="p-2 font-bold text-emerald-300">(19, 23)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(27,18)→(15,26)</td>
+          </tr>
+          <tr id="stepRow-41" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">41</td>
+            <td class="p-2 text-slate-300">Edge 3</td>
+            <td class="p-2 font-bold text-emerald-300">(18, 24)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(27,18)→(15,26)</td>
+          </tr>
+          <tr id="stepRow-42" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">42</td>
+            <td class="p-2 text-slate-300">Edge 3</td>
+            <td class="p-2 font-bold text-emerald-300">(17, 25)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(27,18)→(15,26)</td>
+          </tr>
+          <tr id="stepRow-43" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">43</td>
+            <td class="p-2 text-slate-300">Edge 3</td>
+            <td class="p-2 font-bold text-emerald-300">(16, 25)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(27,18)→(15,26)</td>
+          </tr>
+          <tr id="stepRow-44" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">44</td>
+            <td class="p-2 text-slate-300">Edge 3</td>
+            <td class="p-2 font-bold text-emerald-300">(15, 26)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(27,18)→(15,26)</td>
+          </tr>
+          <tr id="stepRow-45" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">45</td>
+            <td class="p-2 text-slate-300">Edge 4</td>
+            <td class="p-2 font-bold text-emerald-300">(15, 26)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(15,26)→(4,16)</td>
+          </tr>
+          <tr id="stepRow-46" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">46</td>
+            <td class="p-2 text-slate-300">Edge 4</td>
+            <td class="p-2 font-bold text-emerald-300">(14, 25)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(15,26)→(4,16)</td>
+          </tr>
+          <tr id="stepRow-47" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">47</td>
+            <td class="p-2 text-slate-300">Edge 4</td>
+            <td class="p-2 font-bold text-emerald-300">(13, 24)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(15,26)→(4,16)</td>
+          </tr>
+          <tr id="stepRow-48" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">48</td>
+            <td class="p-2 text-slate-300">Edge 4</td>
+            <td class="p-2 font-bold text-emerald-300">(12, 23)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(15,26)→(4,16)</td>
+          </tr>
+          <tr id="stepRow-49" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">49</td>
+            <td class="p-2 text-slate-300">Edge 4</td>
+            <td class="p-2 font-bold text-emerald-300">(11, 22)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(15,26)→(4,16)</td>
+          </tr>
+          <tr id="stepRow-50" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">50</td>
+            <td class="p-2 text-slate-300">Edge 4</td>
+            <td class="p-2 font-bold text-emerald-300">(10, 21)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(15,26)→(4,16)</td>
+          </tr>
+          <tr id="stepRow-51" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">51</td>
+            <td class="p-2 text-slate-300">Edge 4</td>
+            <td class="p-2 font-bold text-emerald-300">(9, 21)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(15,26)→(4,16)</td>
+          </tr>
+          <tr id="stepRow-52" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">52</td>
+            <td class="p-2 text-slate-300">Edge 4</td>
+            <td class="p-2 font-bold text-emerald-300">(8, 20)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(15,26)→(4,16)</td>
+          </tr>
+          <tr id="stepRow-53" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">53</td>
+            <td class="p-2 text-slate-300">Edge 4</td>
+            <td class="p-2 font-bold text-emerald-300">(7, 19)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(15,26)→(4,16)</td>
+          </tr>
+          <tr id="stepRow-54" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">54</td>
+            <td class="p-2 text-slate-300">Edge 4</td>
+            <td class="p-2 font-bold text-emerald-300">(6, 18)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(15,26)→(4,16)</td>
+          </tr>
+          <tr id="stepRow-55" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">55</td>
+            <td class="p-2 text-slate-300">Edge 4</td>
+            <td class="p-2 font-bold text-emerald-300">(5, 17)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(15,26)→(4,16)</td>
+          </tr>
+          <tr id="stepRow-56" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">56</td>
+            <td class="p-2 text-slate-300">Edge 4</td>
+            <td class="p-2 font-bold text-emerald-300">(4, 16)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(15,26)→(4,16)</td>
+          </tr>
+          <tr id="stepRow-57" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">57</td>
+            <td class="p-2 text-slate-300">Edge 5</td>
+            <td class="p-2 font-bold text-emerald-300">(4, 16)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(4,16)→(6,6)</td>
+          </tr>
+          <tr id="stepRow-58" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">58</td>
+            <td class="p-2 text-slate-300">Edge 5</td>
+            <td class="p-2 font-bold text-emerald-300">(4, 15)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(4,16)→(6,6)</td>
+          </tr>
+          <tr id="stepRow-59" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">59</td>
+            <td class="p-2 text-slate-300">Edge 5</td>
+            <td class="p-2 font-bold text-emerald-300">(4, 14)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(4,16)→(6,6)</td>
+          </tr>
+          <tr id="stepRow-60" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">60</td>
+            <td class="p-2 text-slate-300">Edge 5</td>
+            <td class="p-2 font-bold text-emerald-300">(5, 13)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(4,16)→(6,6)</td>
+          </tr>
+          <tr id="stepRow-61" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">61</td>
+            <td class="p-2 text-slate-300">Edge 5</td>
+            <td class="p-2 font-bold text-emerald-300">(5, 12)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(4,16)→(6,6)</td>
+          </tr>
+          <tr id="stepRow-62" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">62</td>
+            <td class="p-2 text-slate-300">Edge 5</td>
+            <td class="p-2 font-bold text-emerald-300">(5, 11)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(4,16)→(6,6)</td>
+          </tr>
+          <tr id="stepRow-63" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">63</td>
+            <td class="p-2 text-slate-300">Edge 5</td>
+            <td class="p-2 font-bold text-emerald-300">(5, 10)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(4,16)→(6,6)</td>
+          </tr>
+          <tr id="stepRow-64" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">64</td>
+            <td class="p-2 text-slate-300">Edge 5</td>
+            <td class="p-2 font-bold text-emerald-300">(5, 9)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(4,16)→(6,6)</td>
+          </tr>
+          <tr id="stepRow-65" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">65</td>
+            <td class="p-2 text-slate-300">Edge 5</td>
+            <td class="p-2 font-bold text-emerald-300">(6, 8)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(4,16)→(6,6)</td>
+          </tr>
+          <tr id="stepRow-66" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">66</td>
+            <td class="p-2 text-slate-300">Edge 5</td>
+            <td class="p-2 font-bold text-emerald-300">(6, 7)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(4,16)→(6,6)</td>
+          </tr>
+          <tr id="stepRow-67" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">67</td>
+            <td class="p-2 text-slate-300">Edge 5</td>
+            <td class="p-2 font-bold text-emerald-300">(6, 6)</td>
+            <td class="p-2 text-slate-400 text-[10px]">(4,16)→(6,6)</td>
+          </tr>
+          <tr id="stepRow-68" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">68</td>
+            <td class="p-2 text-slate-300">Scan y=6</td>
+            <td class="p-2 font-bold text-emerald-300">(6, 6)</td>
+            <td class="p-2 text-slate-400 text-[10px]">Span x ∈ [6, 24]</td>
+          </tr>
+          <tr id="stepRow-69" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">69</td>
+            <td class="p-2 text-slate-300">Scan y=7</td>
+            <td class="p-2 font-bold text-emerald-300">(6, 7)</td>
+            <td class="p-2 text-slate-400 text-[10px]">Span x ∈ [6, 24]</td>
+          </tr>
+          <tr id="stepRow-70" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">70</td>
+            <td class="p-2 text-slate-300">Scan y=8</td>
+            <td class="p-2 font-bold text-emerald-300">(6, 8)</td>
+            <td class="p-2 text-slate-400 text-[10px]">Span x ∈ [6, 24]</td>
+          </tr>
+          <tr id="stepRow-71" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">71</td>
+            <td class="p-2 text-slate-300">Scan y=9</td>
+            <td class="p-2 font-bold text-emerald-300">(6, 9)</td>
+            <td class="p-2 text-slate-400 text-[10px]">Span x ∈ [6, 24]</td>
+          </tr>
+          <tr id="stepRow-72" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">72</td>
+            <td class="p-2 text-slate-300">Scan y=10</td>
+            <td class="p-2 font-bold text-emerald-300">(6, 10)</td>
+            <td class="p-2 text-slate-400 text-[10px]">Span x ∈ [6, 25]</td>
+          </tr>
+          <tr id="stepRow-73" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">73</td>
+            <td class="p-2 text-slate-300">Scan y=11</td>
+            <td class="p-2 font-bold text-emerald-300">(5, 11)</td>
+            <td class="p-2 text-slate-400 text-[10px]">Span x ∈ [5, 25]</td>
+          </tr>
+          <tr id="stepRow-74" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">74</td>
+            <td class="p-2 text-slate-300">Scan y=12</td>
+            <td class="p-2 font-bold text-emerald-300">(5, 12)</td>
+            <td class="p-2 text-slate-400 text-[10px]">Span x ∈ [5, 25]</td>
+          </tr>
+          <tr id="stepRow-75" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">75</td>
+            <td class="p-2 text-slate-300">Scan y=13</td>
+            <td class="p-2 font-bold text-emerald-300">(5, 13)</td>
+            <td class="p-2 text-slate-400 text-[10px]">Span x ∈ [5, 25]</td>
+          </tr>
+          <tr id="stepRow-76" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">76</td>
+            <td class="p-2 text-slate-300">Scan y=14</td>
+            <td class="p-2 font-bold text-emerald-300">(5, 14)</td>
+            <td class="p-2 text-slate-400 text-[10px]">Span x ∈ [5, 26]</td>
+          </tr>
+          <tr id="stepRow-77" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">77</td>
+            <td class="p-2 text-slate-300">Scan y=15</td>
+            <td class="p-2 font-bold text-emerald-300">(5, 15)</td>
+            <td class="p-2 text-slate-400 text-[10px]">Span x ∈ [5, 26]</td>
+          </tr>
+          <tr id="stepRow-78" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">78</td>
+            <td class="p-2 text-slate-300">Scan y=16</td>
+            <td class="p-2 font-bold text-emerald-300">(4, 16)</td>
+            <td class="p-2 text-slate-400 text-[10px]">Span x ∈ [4, 26]</td>
+          </tr>
+          <tr id="stepRow-79" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">79</td>
+            <td class="p-2 text-slate-300">Scan y=17</td>
+            <td class="p-2 font-bold text-emerald-300">(6, 17)</td>
+            <td class="p-2 text-slate-400 text-[10px]">Span x ∈ [6, 26]</td>
+          </tr>
+          <tr id="stepRow-80" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">80</td>
+            <td class="p-2 text-slate-300">Scan y=18</td>
+            <td class="p-2 font-bold text-emerald-300">(7, 18)</td>
+            <td class="p-2 text-slate-400 text-[10px]">Span x ∈ [7, 27]</td>
+          </tr>
+          <tr id="stepRow-81" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">81</td>
+            <td class="p-2 text-slate-300">Scan y=19</td>
+            <td class="p-2 font-bold text-emerald-300">(8, 19)</td>
+            <td class="p-2 text-slate-400 text-[10px]">Span x ∈ [8, 25]</td>
+          </tr>
+          <tr id="stepRow-82" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">82</td>
+            <td class="p-2 text-slate-300">Scan y=20</td>
+            <td class="p-2 font-bold text-emerald-300">(9, 20)</td>
+            <td class="p-2 text-slate-400 text-[10px]">Span x ∈ [9, 24]</td>
+          </tr>
+          <tr id="stepRow-83" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">83</td>
+            <td class="p-2 text-slate-300">Scan y=21</td>
+            <td class="p-2 font-bold text-emerald-300">(10, 21)</td>
+            <td class="p-2 text-slate-400 text-[10px]">Span x ∈ [10, 22]</td>
+          </tr>
+          <tr id="stepRow-84" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">84</td>
+            <td class="p-2 text-slate-300">Scan y=22</td>
+            <td class="p-2 font-bold text-emerald-300">(11, 22)</td>
+            <td class="p-2 text-slate-400 text-[10px]">Span x ∈ [11, 21]</td>
+          </tr>
+          <tr id="stepRow-85" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">85</td>
+            <td class="p-2 text-slate-300">Scan y=23</td>
+            <td class="p-2 font-bold text-emerald-300">(12, 23)</td>
+            <td class="p-2 text-slate-400 text-[10px]">Span x ∈ [12, 19]</td>
+          </tr>
+          <tr id="stepRow-86" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">86</td>
+            <td class="p-2 text-slate-300">Scan y=24</td>
+            <td class="p-2 font-bold text-emerald-300">(13, 24)</td>
+            <td class="p-2 text-slate-400 text-[10px]">Span x ∈ [13, 18]</td>
+          </tr>
+          <tr id="stepRow-87" class="hover:bg-slate-800/60 transition bg-cyan-500/20">
+            <td class="p-2 text-slate-400">87</td>
+            <td class="p-2 text-slate-300">Scan y=25</td>
+            <td class="p-2 font-bold text-emerald-300">(14, 25)</td>
+            <td class="p-2 text-slate-400 text-[10px]">Span x ∈ [14, 16]</td>
+          </tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: FRAME-BUFFER & MEMORY ARCHITECTURE INSPECTOR -->
+      <div id="rightTab-framebuffer" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl flex-1 flex flex-col gap-3.5">
+        <div>
+          <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-1">Frame-Buffer Memory Calculator</h3>
+          <p class="text-xs text-slate-400">Calculate Video RAM (VRAM) required to store a single raster frame using <code class="text-cyan-300">Width × Height × BPP ÷ 8</code>.</p>
+        </div>
+
+        <!-- Resolution & Color Depth Controls -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-slate-950/70 p-2.5 rounded-xl border border-slate-800">
+            <label class="block text-[10px] font-mono text-slate-400 mb-1">RESOLUTION PRESET</label>
+            <select id="fbResPreset" onchange="applyFbPreset()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs font-mono text-white">
+              <option value="canvas">Match Current Grid (32×32)</option>
+              <option value="64x64">64 × 64 (Tile Buffer)</option>
+              <option value="640x480">640 × 480 (VGA)</option>
+              <option value="1280x720">1280 × 720 (720p HD)</option>
+              <option value="1920x1080" selected="">1920 × 1080 (1080p FHD)</option>
+              <option value="3840x2160">3840 × 2160 (4K UHD)</option>
+            </select>
+          </div>
+
+          <div class="bg-slate-950/70 p-2.5 rounded-xl border border-slate-800">
+            <label class="block text-[10px] font-mono text-slate-400 mb-1">COLOR DEPTH (BPP)</label>
+            <select id="fbBppSelect" onchange="updateFrameBufferCalc()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs font-mono text-white">
+              <option value="1">1-bit (Monochrome / 2 colors)</option>
+              <option value="8">8-bit (Indexed / 256 colors)</option>
+              <option value="16">16-bit (High Color / 65,536)</option>
+              <option value="24" selected="">24-bit (True Color RGB / 16.7M)</option>
+              <option value="32">32-bit (RGBA + Alpha / 16.7M)</option>
+            </select>
+          </div>
+
+          <div class="bg-slate-950/70 p-2.5 rounded-xl border border-slate-800">
+            <label class="block text-[10px] font-mono text-slate-400 mb-1">WIDTH (PX)</label>
+            <input id="fbWidthInput" type="number" value="1920" min="1" max="16384" oninput="updateFrameBufferCalc()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs font-mono text-white">
+          </div>
+
+          <div class="bg-slate-950/70 p-2.5 rounded-xl border border-slate-800">
+            <label class="block text-[10px] font-mono text-slate-400 mb-1">HEIGHT (PX)</label>
+            <input id="fbHeightInput" type="number" value="1080" min="1" max="16384" oninput="updateFrameBufferCalc()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs font-mono text-white">
+          </div>
+
+          <!-- Double Buffering Toggle -->
+          <div class="col-span-2 flex items-center justify-between bg-slate-950/70 border border-slate-800 px-3 py-2 rounded-xl">
+            <div>
+              <span class="text-xs font-medium text-slate-200 block">Enable Double Buffering (Front + Back Buffer)</span>
+              <span class="text-[10px] text-slate-400">Prevents screen tearing by doubling allocated VRAM (× 2)</span>
+            </div>
+            <input id="doubleBufferToggle" type="checkbox" onchange="updateFrameBufferCalc()" class="w-4 h-4 accent-cyan-500 rounded cursor-pointer">
+          </div>
+        </div>
+
+        <!-- Formula Breakdown Output -->
+        <div class="bg-gradient-to-br from-slate-950 to-slate-900 border border-cyan-500/30 rounded-xl p-3 font-mono text-xs space-y-1.5">
+          <div class="text-[10px] text-cyan-400 uppercase font-bold">Memory Requirement Breakdown</div>
+          <div id="fbEquationText" class="text-slate-300">1,920 × 1,080 × 24 bits ÷ 8</div>
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <div class="bg-slate-900/90 p-2 rounded-lg border border-slate-800">
+              <div class="text-[10px] text-slate-400">BYTES</div>
+              <div id="fbBytesOut" class="text-xs font-bold text-white">6,220,800 B</div>
+            </div>
+            <div class="bg-slate-900/90 p-2 rounded-lg border border-slate-800">
+              <div class="text-[10px] text-slate-400">KILOBYTES</div>
+              <div id="fbKbOut" class="text-xs font-bold text-cyan-300">6,075 KB</div>
+            </div>
+            <div class="bg-slate-900/90 p-2 rounded-lg border border-slate-800">
+              <div class="text-[10px] text-slate-400">MEGABYTES</div>
+              <div id="fbMbOut" class="text-xs font-bold text-emerald-300">5.933 MB</div>
+            </div>
+          </div>
+          <div class="text-[11px] text-amber-300/90 pt-1" id="fbDoubleBufferText">Single Buffer Active (Double Buffering would require 11.865 MB)</div>
+        </div>
+
+        <!-- Formula Breakdown Output -->
+        <div class="bg-gradient-to-br from-slate-950 to-slate-900 border border-cyan-500/30 rounded-xl p-3 font-mono text-xs space-y-1.5">
+          <div class="text-[10px] text-cyan-400 uppercase font-bold">Memory Requirement Breakdown</div>
+          <div id="fbEquationText" class="text-slate-300">1920 × 1080 × 24 bits ÷ 8</div>
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <div class="bg-slate-900/90 p-2 rounded-lg border border-slate-800">
+              <div class="text-[10px] text-slate-400">BYTES</div>
+              <div id="fbBytesOut" class="text-xs font-bold text-white">6,220,800 B</div>
+            </div>
+            <div class="bg-slate-900/90 p-2 rounded-lg border border-slate-800">
+              <div class="text-[10px] text-slate-400">KILOBYTES</div>
+              <div id="fbKbOut" class="text-xs font-bold text-cyan-300">6,075.00 KB</div>
+            </div>
+            <div class="bg-slate-900/90 p-2 rounded-lg border border-slate-800">
+              <div class="text-[10px] text-slate-400">MEGABYTES</div>
+              <div id="fbMbOut" class="text-xs font-bold text-emerald-300">5.93 MB</div>
+            </div>
+          </div>
+          <div class="text-[11px] text-amber-300/90 pt-1" id="fbDoubleBufferText">
+            Double Buffering (Front + Back Buffer): 11.87 MB
+          </div>
+        </div>
+
+        <!-- Live Hex VRAM Memory Dump of Current Canvas -->
+        <div class="flex-1 flex flex-col">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Live Canvas VRAM Hex Dump (Row-Major)</span>
+            <span class="text-[10px] font-mono text-slate-500">Offset = (y × W + x) × BPP/8</span>
+          </div>
+          <div id="vramHexDump" class="flex-1 bg-slate-950 border border-slate-800 rounded-xl p-2.5 font-mono text-[11px] text-slate-300 overflow-auto max-h-[210px] leading-relaxed"><div><span class="text-amber-400">0x0000:</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">...</span></div><div><span class="text-amber-400">0x0060:</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">...</span></div><div><span class="text-amber-400">0x00C0:</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">...</span></div><div><span class="text-amber-400">0x0120:</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">...</span></div><div><span class="text-amber-400">0x0180:</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">...</span></div><div><span class="text-amber-400">0x01E0:</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">...</span></div><div><span class="text-amber-400">0x0240:</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">...</span></div><div><span class="text-amber-400">0x02A0:</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">...</span></div><div><span class="text-amber-400">0x0300:</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">...</span></div><div><span class="text-amber-400">0x0360:</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">...</span></div><div><span class="text-amber-400">0x03C0:</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">...</span></div><div><span class="text-amber-400">0x0420:</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">...</span></div><div><span class="text-amber-400">0x0480:</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-cyan-300 font-bold">38BDF8</span> <span class="text-slate-600">...</span></div><div><span class="text-amber-400">0x04E0:</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-slate-600">000000</span> <span class="text-cyan-300 font-bold">38BDF8</span> <span class="text-cyan-300 font-bold">RGBA(5</span> <span class="text-slate-600">...</span></div></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ALGORITHM COMPARISON & CONCEPTS -->
+      <div id="rightTab-theory" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl flex-1 flex flex-col gap-3 overflow-auto max-h-[680px]">
+        <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">DDA vs. Bresenham &amp; Midpoint Analysis</h3>
+
+        <div class="overflow-x-auto border border-slate-800 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-slate-950 text-slate-300 font-mono text-[11px]">
+              <tr>
+                <th class="p-2.5 border-b border-slate-800">Criterion</th>
+                <th class="p-2.5 border-b border-slate-800 text-amber-300">DDA Algorithm</th>
+                <th class="p-2.5 border-b border-slate-800 text-cyan-300">Bresenham Line</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800 bg-slate-950/50 text-slate-300 text-[11px]">
+              <tr>
+                <td class="p-2.5 font-semibold text-white">Arithmetic</td>
+                <td class="p-2.5">Floating-point addition &amp; <code class="text-amber-300">round()</code></td>
+                <td class="p-2.5">Pure integer addition, subtraction &amp; bit-shifts</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-semibold text-white">Speed &amp; Hardware</td>
+                <td class="p-2.5">Slower; FPU &amp; rounding overhead per pixel</td>
+                <td class="p-2.5">Faster; ideal for hardware/FPGA/GPU circuits</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-semibold text-white">Accuracy &amp; Drift</td>
+                <td class="p-2.5">Cumulative floating-point precision drift on long lines</td>
+                <td class="p-2.5">Exact optimal integer pixel selection; zero drift</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-semibold text-white">Symmetry</td>
+                <td class="p-2.5">Endpoint order can shift rounded pixels</td>
+                <td class="p-2.5">Consistent integer decision boundary</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-semibold text-white">Limitations</td>
+                <td class="p-2.5">Aliasing ("jaggies"), rounding cost</td>
+                <td class="p-2.5">Requires octant/slope sign handling; aliasing</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Core Architectural Concepts Summary -->
+        <div class="space-y-2.5 text-xs text-slate-300">
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+            <h4 class="font-bold text-purple-300 mb-1">Midpoint Circle &amp; 8-Way Symmetry</h4>
+            <p class="leading-relaxed text-[11px] text-slate-400">
+              A circle centered at $(X_c, Y_c)$ is symmetric across all 8 octants. By computing pixels in only one octant (from $x = 0$ to $x = y$) using the integer decision parameter $p_0 = 1 - r$, every step plots 8 symmetric points simultaneously: $(\pm x, \pm y)$ and $(\pm y, \pm x)$, cutting computation by 87.5%.
+            </p>
+          </div>
+
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+            <h4 class="font-bold text-cyan-300 mb-1">Frame Buffer, Resolution &amp; Color Depth</h4>
+            <ul class="list-disc list-inside space-y-1 text-[11px] text-slate-400">
+              <li><strong class="text-slate-200">Frame Buffer:</strong> Dedicated contiguous VRAM storing intensity/color values for every pixel on screen before the Display Controller scans it out.</li>
+              <li><strong class="text-slate-200">Resolution ($W \times H$):</strong> Spatial grid dimensions. Higher resolution reduces visible stair-stepping (aliasing) but increases memory quadratically.</li>
+              <li><strong class="text-slate-200">Color Depth (BPP):</strong> Bits allocated per pixel ($2^{\text{BPP}}$ colors). 24-bit True Color uses 3 bytes (R, G, B) per pixel.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // STATE MANAGEMENT & CONFIGURATION
+    // =========================================================================
+    const state = {
+      gridSize: 32,
+      algorithm: 'bresenham', // 'point' | 'dda' | 'bresenham' | 'compare' | 'circle' | 'polygon'
+      color: '#38bdf8',
+      clickTarget: 'start', // 'start' | 'end'
+      pixels: new Map(), // key: "x,y", value: { color, secondaryColor, tag, octant }
+      idealOverlay: null, // { type, x1, y1, x2, y2, xc, yc, r, vertices }
+      steps: [], // Array of step objects for playback & trace table
+      currentStepIndex: 0,
+      isPlaying: false,
+      playTimer: null,
+      hoverCell: null
+    };
+
+    // 8 distinct colors for Midpoint Circle 8-Way Symmetry visualization
+    const OCTANT_COLORS = [
+      '#ef4444', // Octant 1: Red
+      '#f97316', // Octant 2: Orange
+      '#eab308', // Octant 3: Yellow
+      '#22c55e', // Octant 4: Green
+      '#06b6d4', // Octant 5: Cyan
+      '#3b82f6', // Octant 6: Blue
+      '#a855f7', // Octant 7: Purple
+      '#ec4899'  // Octant 8: Pink
+    ];
+
+    const canvas = document.getElementById('rasterCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // =========================================================================
+    // INITIALIZATION & EVENT LISTENERS
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      setupCanvasInteractions();
+      selectAlgorithm('bresenham');
+      loadPreset(1);
+      updateFrameBufferCalc();
+    });
+
+    window.addEventListener('resize', () => {
+      renderGrid();
+    });
+
+    function setupCanvasInteractions() {
+      canvas.addEventListener('mousemove', (e) => {
+        const cell = getGridCellFromEvent(e);
+        state.hoverCell = cell;
+        updateHoverTooltip(e, cell);
+      });
+
+      canvas.addEventListener('mouseleave', () => {
+        state.hoverCell = null;
+        document.getElementById('hoverTooltip').classList.add('hidden');
+      });
+
+      canvas.addEventListener('click', (e) => {
+        const cell = getGridCellFromEvent(e);
+        if (!cell) return;
+
+        if (state.algorithm === 'circle') {
+          document.getElementById('xcInput').value = cell.x;
+          document.getElementById('ycInput').value = cell.y;
+        } else if (state.algorithm === 'polygon') {
+          const ta = document.getElementById('polyVerticesInput');
+          ta.value = ta.value.trim() + `\n${cell.x},${cell.y}`;
+        } else if (state.algorithm === 'point') {
+          document.getElementById('x1Input').value = cell.x;
+          document.getElementById('y1Input').value = cell.y;
+        } else {
+          if (state.clickTarget === 'start') {
+            document.getElementById('x1Input').value = cell.x;
+            document.getElementById('y1Input').value = cell.y;
+            setClickTarget('end');
+          } else {
+            document.getElementById('x2Input').value = cell.x;
+            document.getElementById('y2Input').value = cell.y;
+            setClickTarget('start');
+          }
+        }
+        executeCurrentAlgorithm(false);
+      });
+    }
+
+    function getGridCellFromEvent(e) {
+      const rect = canvas.getBoundingClientRect();
+      const pad = 26; // Padding for axis labels
+      const drawSize = rect.width - pad * 1.4;
+      const cellSize = drawSize / state.gridSize;
+
+      const mouseX = e.clientX - rect.left;
+      const mouseY = e.clientY - rect.top;
+
+      const gx = Math.floor((mouseX - pad) / cellSize);
+      // Cartesian Y: 0 is at the bottom of the grid
+      const gyFromTop = Math.floor((mouseY - pad * 0.4) / cellSize);
+      const gy = state.gridSize - 1 - gyFromTop;
+
+      if (gx >= 0 && gx < state.gridSize && gy >= 0 && gy < state.gridSize) {
+        return { x: gx, y: gy };
+      }
+      return null;
+    }
+
+    function updateHoverTooltip(e, cell) {
+      const tooltip = document.getElementById('hoverTooltip');
+      if (!cell) {
+        tooltip.classList.add('hidden');
+        return;
+      }
+
+      const rect = canvas.getBoundingClientRect();
+      const key = `${cell.x},${cell.y}`;
+      const pxData = state.pixels.get(key);
+      const activeHex = pxData ? pxData.color.toUpperCase() : '#090D16 (EMPTY)';
+
+      // Compute VRAM linear byte offset based on selected BPP
+      const bpp = parseInt(document.getElementById('fbBppSelect').value, 10) || 24;
+      const bytesPerPixel = Math.max(1, Math.ceil(bpp / 8));
+      // Row-major top-to-bottom scanline offset
+      const scanlineRow = state.gridSize - 1 - cell.y;
+      const byteOffset = (scanlineRow * state.gridSize + cell.x) * bytesPerPixel;
+      const hexAddr = '0x' + byteOffset.toString(16).toUpperCase().padStart(4, '0');
+
+      document.getElementById('ttCoord').textContent = `Pixel (${cell.x}, ${cell.y})`;
+      document.getElementById('ttColor').textContent = `Color: ${activeHex}`;
+      document.getElementById('ttAddr').textContent = `VRAM Offset: ${hexAddr} (${byteOffset} B)`;
+
+      let left = e.clientX - rect.left + 14;
+      let top = e.clientY - rect.top + 14;
+      if (left + 175 > rect.width) left = e.clientX - rect.left - 180;
+      if (top + 70 > rect.height) top = e.clientY - rect.top - 75;
+
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${top}px`;
+      tooltip.classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // UI CONTROLS & NAVIGATION
+    // =========================================================================
+    function selectAlgorithm(algo) {
+      state.algorithm = algo;
+      stopPlayback();
+
+      // Update active button styling
+      document.querySelectorAll('.algo-btn').forEach(btn => {
+        const isPoly = btn.dataset.algo === 'polygon';
+        const baseClasses = isPoly
+          ? 'col-span-2 algo-btn p-2.5 rounded-xl border text-left transition flex items-center justify-between'
+          : 'algo-btn p-2.5 rounded-xl border text-left transition flex flex-col gap-0.5';
+
+        if (btn.dataset.algo === algo) {
+          btn.className = `${baseClasses} bg-cyan-500/15 border-cyan-500/60`;
+        } else {
+          btn.className = `${baseClasses} bg-slate-850 border-slate-800 hover:border-slate-600`;
+        }
+      });
+
+      const names = {
+        point: 'Single Point',
+        dda: 'DDA Line',
+        bresenham: 'Bresenham Line',
+        compare: 'DDA vs Bresenham',
+        circle: 'Midpoint Circle',
+        rectangle: 'Rectangle (4-Edge)',
+        polygon: 'Scanline Polygon'
+      };
+      document.getElementById('activeAlgoBadge').textContent = names[algo];
+
+      // Toggle relevant input panels
+      const lineInputs = document.getElementById('lineInputs');
+      const endCoordBox = document.getElementById('endCoordBox');
+      const rectFillRow = document.getElementById('rectFillRow');
+      const circleInputs = document.getElementById('circleInputs');
+      const polygonInputs = document.getElementById('polygonInputs');
+      const startLabel = document.getElementById('startCoordLabel');
+      const endLabel = document.getElementById('endCoordLabel');
+
+      lineInputs.classList.add('hidden');
+      rectFillRow.classList.add('hidden');
+      rectFillRow.classList.remove('flex');
+      circleInputs.classList.add('hidden');
+      circleInputs.classList.remove('grid');
+      polygonInputs.classList.add('hidden');
+      polygonInputs.classList.remove('flex');
+
+      startLabel.textContent = 'START (X₁, Y₁)';
+      endLabel.textContent = 'END (X₂, Y₂)';
+
+      if (algo === 'point') {
+        lineInputs.classList.remove('hidden');
+        endCoordBox.classList.add('opacity-40', 'pointer-events-none');
+      } else if (algo === 'rectangle') {
+        lineInputs.classList.remove('hidden');
+        endCoordBox.classList.remove('opacity-40', 'pointer-events-none');
+        rectFillRow.classList.remove('hidden');
+        rectFillRow.classList.add('flex');
+        startLabel.textContent = 'CORNER 1 (X₁, Y₁)';
+        endLabel.textContent = 'CORNER 2 (X₂, Y₂)';
+      } else if (algo === 'circle') {
+        circleInputs.classList.remove('hidden');
+        circleInputs.classList.add('grid');
+      } else if (algo === 'polygon') {
+        polygonInputs.classList.remove('hidden');
+        polygonInputs.classList.add('flex');
+      } else {
+        lineInputs.classList.remove('hidden');
+        endCoordBox.classList.remove('opacity-40', 'pointer-events-none');
+      }
+
+      updateLegend();
+      executeCurrentAlgorithm(false);
+    }
+
+    function setClickTarget(target) {
+      state.clickTarget = target;
+      const startBtn = document.getElementById('clickTargetStart');
+      const endBtn = document.getElementById('clickTargetEnd');
+      if (target === 'start') {
+        startBtn.className = 'px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-mono text-[11px]';
+        endBtn.className = 'px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700 font-mono text-[11px]';
+      } else {
+        endBtn.className = 'px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-mono text-[11px]';
+        startBtn.className = 'px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700 font-mono text-[11px]';
+      }
+    }
+
+    function changeGridResolution() {
+      state.gridSize = parseInt(document.getElementById('gridSizeSelect').value, 10);
+      const maxCoord = state.gridSize - 1;
+      ['x1Input', 'y1Input', 'x2Input', 'y2Input', 'xcInput', 'ycInput'].forEach(id => {
+        const el = document.getElementById(id);
+        el.max = maxCoord;
+        if (parseInt(el.value, 10) > maxCoord) el.value = maxCoord;
+      });
+      if (document.getElementById('fbResPreset').value === 'canvas') {
+        applyFbPreset();
+      }
+      executeCurrentAlgorithm(false);
+    }
+
+    function switchRightTab(tabName) {
+      ['steps', 'framebuffer', 'theory'].forEach(t => {
+        document.getElementById(`rightTab-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`tabBtn-${t}`);
+        btn.className = 'right-tab-btn py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition';
+      });
+
+      document.getElementById(`rightTab-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tabBtn-${tabName}`);
+      activeBtn.className = 'right-tab-btn py-2 px-2 rounded-xl text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 transition';
+
+      if (tabName === 'framebuffer') {
+        updateVramHexDump();
+      }
+    }
+
+    function updateLegend() {
+      const legend = document.getElementById('legendContent');
+      if (state.algorithm === 'compare') {
+        legend.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span>
+            <span>DDA Only Pixel (Floating-point rounded)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded bg-cyan-400 inline-block"></span>
+            <span>Bresenham Only Pixel (Integer decision)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded bg-gradient-to-br from-amber-400 to-cyan-400 inline-block border border-white/40"></span>
+            <span>Split-Cell: Both Algorithms Agree (Overlap)</span>
+          </div>
+        `;
+      } else if (state.algorithm === 'circle') {
+        legend.innerHTML = `
+          <div class="grid grid-cols-4 gap-1.5 font-mono text-[10px]">
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm inline-block" style="background:${OCTANT_COLORS[0]}"></i>Oct 1</span>
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm inline-block" style="background:${OCTANT_COLORS[1]}"></i>Oct 2</span>
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm inline-block" style="background:${OCTANT_COLORS[2]}"></i>Oct 3</span>
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm inline-block" style="background:${OCTANT_COLORS[3]}"></i>Oct 4</span>
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm inline-block" style="background:${OCTANT_COLORS[4]}"></i>Oct 5</span>
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm inline-block" style="background:${OCTANT_COLORS[5]}"></i>Oct 6</span>
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm inline-block" style="background:${OCTANT_COLORS[6]}"></i>Oct 7</span>
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm inline-block" style="background:${OCTANT_COLORS[7]}"></i>Oct 8</span>
+          </div>
+          <div class="text-[11px] text-slate-400 pt-1">8-way symmetry plots 8 pixels per single Octant-1 iteration.</div>
+        `;
+      } else {
+        legend.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded inline-block" style="background:${state.color}"></span>
+            <span>Rasterized Frame-Buffer Pixel</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-0.5 bg-amber-400 inline-block"></span>
+            <span>Ideal Mathematical Continuous Geometry</span>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // BUILT-IN TEST CASE PRESETS (5 REQUIRED TEST CASES)
+    // =========================================================================
+    function loadPreset(num) {
+      if (state.gridSize < 24) {
+        document.getElementById('gridSizeSelect').value = '32';
+        state.gridSize = 32;
+      }
+
+      if (num === 1) {
+        // Test 1: Shallow positive slope (0 < m < 1) -> (2, 3) to (18, 10)
+        selectAlgorithm('bresenham');
+        document.getElementById('x1Input').value = 2;
+        document.getElementById('y1Input').value = 3;
+        document.getElementById('x2Input').value = 18;
+        document.getElementById('y2Input').value = 10;
+      } else if (num === 2) {
+        // Test 2: Steep positive slope (m > 1) -> (4, 2) to (11, 22)
+        selectAlgorithm('bresenham');
+        document.getElementById('x1Input').value = 4;
+        document.getElementById('y1Input').value = 2;
+        document.getElementById('x2Input').value = 11;
+        document.getElementById('y2Input').value = 22;
+      } else if (num === 3) {
+        // Test 3: Negative slope comparison (m < 0) -> (3, 20) to (21, 6)
+        selectAlgorithm('compare');
+        document.getElementById('x1Input').value = 3;
+        document.getElementById('y1Input').value = 20;
+        document.getElementById('x2Input').value = 21;
+        document.getElementById('y2Input').value = 6;
+      } else if (num === 4) {
+        // Test 4: Horizontal Edge Case -> (3, 12) to (22, 12)
+        selectAlgorithm('dda');
+        document.getElementById('x1Input').value = 3;
+        document.getElementById('y1Input').value = 12;
+        document.getElementById('x2Input').value = 22;
+        document.getElementById('y2Input').value = 12;
+      } else if (num === 5) {
+        // Test 5: Midpoint Circle Center (16, 16), Radius = 9
+        selectAlgorithm('circle');
+        document.getElementById('xcInput').value = 16;
+        document.getElementById('ycInput').value = 16;
+        document.getElementById('radiusInput').value = 9;
+        document.getElementById('octantColorToggle').checked = true;
+      }
+
+      executeCurrentAlgorithm(false);
+    }
+
+    function setRectPreset() {
+      document.getElementById('polyVerticesInput').value = "5,6\n25,6\n25,22\n5,22";
+      executeCurrentAlgorithm(false);
+    }
+
+    function setTrianglePreset() {
+      document.getElementById('polyVerticesInput').value = "6,6\n24,6\n27,18\n15,26\n4,16";
+      executeCurrentAlgorithm(false);
+    }
+
+    // =========================================================================
+    // RASTERIZATION ALGORITHMS (DDA, BRESENHAM, MIDPOINT CIRCLE, POLYGON)
+    // =========================================================================
+
+    // 1. DDA Line Generation Algorithm
+    function computeDDA(x1, y1, x2, y2) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const steps = Math.max(Math.abs(dx), Math.abs(dy));
+      const xInc = steps === 0 ? 0 : dx / steps;
+      const yInc = steps === 0 ? 0 : dy / steps;
+
+      let x = x1;
+      let y = y1;
+      const trace = [];
+
+      for (let k = 0; k <= steps; k++) {
+        const rx = Math.round(x);
+        const ry = Math.round(y);
+        trace.push({
+          k,
+          xFloat: x.toFixed(2),
+          yFloat: y.toFixed(2),
+          px: rx,
+          py: ry,
+          pixels: [{ x: rx, y: ry }]
+        });
+        x += xInc;
+        y += yInc;
+      }
+
+      return { dx, dy, steps, xInc, yInc, trace };
+    }
+
+    // 2. Generalized Bresenham Line Algorithm (All octants, positive/negative/steep slopes)
+    function computeBresenham(x1, y1, x2, y2) {
+      let dx = Math.abs(x2 - x1);
+      let dy = Math.abs(y2 - y1);
+      const sx = x1 < x2 ? 1 : -1;
+      const sy = y1 < y2 ? 1 : -1;
+
+      let x = x1;
+      let y = y1;
+      const trace = [];
+      const isSteep = dy > dx;
+
+      if (!isSteep) {
+        // Shallow slope: |m| <= 1
+        let p = 2 * dy - dx;
+        const p0 = p;
+        for (let k = 0; k <= dx; k++) {
+          const pCurrent = p;
+          let decisionText = '';
+          if (k < dx) {
+            if (p < 0) {
+              decisionText = `pₖ < 0 → x+=${sx}, y stays`;
+              p = p + 2 * dy;
+            } else {
+              decisionText = `pₖ ≥ 0 → x+=${sx}, y+=${sy}`;
+              p = p + 2 * dy - 2 * dx;
+            }
+          } else {
+            decisionText = 'Endpoint reached';
+          }
+
+          trace.push({
+            k,
+            p: pCurrent,
+            px: x,
+            py: y,
+            decision: decisionText,
+            pixels: [{ x, y }]
+          });
+
+          if (k < dx) {
+            x += sx;
+            if (pCurrent >= 0) y += sy;
+          }
+        }
+        return { dx, dy, isSteep, p0, trace };
+      } else {
+        // Steep slope: |m| > 1 (swap roles of dx and dy)
+        let p = 2 * dx - dy;
+        const p0 = p;
+        for (let k = 0; k <= dy; k++) {
+          const pCurrent = p;
+          let decisionText = '';
+          if (k < dy) {
+            if (p < 0) {
+              decisionText = `pₖ < 0 → y+=${sy}, x stays`;
+              p = p + 2 * dx;
+            } else {
+              decisionText = `pₖ ≥ 0 → y+=${sy}, x+=${sx}`;
+              p = p + 2 * dx - 2 * dy;
+            }
+          } else {
+            decisionText = 'Endpoint reached';
+          }
+
+          trace.push({
+            k,
+            p: pCurrent,
+            px: x,
+            py: y,
+            decision: decisionText,
+            pixels: [{ x, y }]
+          });
+
+          if (k < dy) {
+            y += sy;
+            if (pCurrent >= 0) x += sx;
+          }
+        }
+        return { dx, dy, isSteep, p0, trace };
+      }
+    }
+
+    // 3. Midpoint Circle Algorithm with 8-Way Symmetry
+    function computeMidpointCircle(xc, yc, r) {
+      let x = 0;
+      let y = r;
+      let p = 1 - r;
+      const p0 = p;
+      const trace = [];
+      let k = 0;
+
+      while (x <= y) {
+        const octants = [
+          { x: xc + x, y: yc + y, oct: 0 }, // Octant 1
+          { x: xc + y, y: yc + x, oct: 1 }, // Octant 2
+          { x: xc + y, y: yc - x, oct: 2 }, // Octant 3
+          { x: xc + x, y: yc - y, oct: 3 }, // Octant 4
+          { x: xc - x, y: yc - y, oct: 4 }, // Octant 5
+          { x: xc - y, y: yc - x, oct: 5 }, // Octant 6
+          { x: xc - y, y: yc + x, oct: 6 }, // Octant 7
+          { x: xc - x, y: yc + y, oct: 7 }, // Octant 8
+        ];
+
+        const pCurrent = p;
+        const currX = x;
+        const currY = y;
+
+        let decisionText = '';
+        if (p < 0) {
+          decisionText = `pₖ < 0 → E (x+1, y), p + 2x + 3`;
+          x++;
+          p += 2 * x + 1;
+        } else {
+          decisionText = `pₖ ≥ 0 → SE (x+1, y-1), p + 2(x-y) + 5`;
+          x++;
+          y--;
+          p += 2 * (x - y) + 1;
+        }
+
+        trace.push({
+          k,
+          p: pCurrent,
+          xOct1: currX,
+          yOct1: currY,
+          px: xc + currX,
+          py: yc + currY,
+          decision: decisionText,
+          pixels: octants
+        });
+        k++;
+      }
+
+      return { xc, yc, r, p0, trace };
+    }
+
+    // 4. Scanline Polygon & Edge Rasterization
+    function computePolygon(vertices, fillInterior) {
+      const trace = [];
+      let k = 0;
+
+      // Draw edges using Bresenham
+      for (let i = 0; i < vertices.length; i++) {
+        const v1 = vertices[i];
+        const v2 = vertices[(i + 1) % vertices.length];
+        const edgeRes = computeBresenham(v1.x, v1.y, v2.x, v2.y);
+        edgeRes.trace.forEach(step => {
+          trace.push({
+            k: k++,
+            phase: `Edge ${i + 1}`,
+            px: step.px,
+            py: step.py,
+            decision: `(${v1.x},${v1.y})→(${v2.x},${v2.y})`,
+            pixels: [{ x: step.px, y: step.py, isEdge: true }]
+          });
+        });
+      }
+
+      // Scanline interior fill
+      if (fillInterior && vertices.length >= 3) {
+        let minY = Infinity, maxY = -Infinity;
+        vertices.forEach(v => {
+          if (v.y < minY) minY = v.y;
+          if (v.y > maxY) maxY = v.y;
+        });
+
+        for (let y = minY; y <= maxY; y++) {
+          const intersections = [];
+          for (let i = 0; i < vertices.length; i++) {
+            const p1 = vertices[i];
+            const p2 = vertices[(i + 1) % vertices.length];
+            if ((p1.y <= y && p2.y > y) || (p2.y <= y && p1.y > y)) {
+              const xIntersect = p1.x + ((y - p1.y) / (p2.y - p1.y)) * (p2.x - p1.x);
+              intersections.push(xIntersect);
+            }
+          }
+          intersections.sort((a, b) => a - b);
+
+          for (let i = 0; i < intersections.length; i += 2) {
+            if (i + 1 >= intersections.length) break;
+            const xStart = Math.ceil(intersections[i]);
+            const xEnd = Math.floor(intersections[i + 1]);
+            const rowPixels = [];
+            for (let x = xStart; x <= xEnd; x++) {
+              rowPixels.push({ x, y, isEdge: false });
+            }
+            if (rowPixels.length > 0) {
+              trace.push({
+                k: k++,
+                phase: `Scan y=${y}`,
+                px: xStart,
+                py: y,
+                decision: `Span x ∈ [${xStart}, ${xEnd}]`,
+                pixels: rowPixels
+              });
+            }
+          }
+        }
+      }
+
+      return { trace };
+    }
+
+    // =========================================================================
+    // EXECUTION CONTROLLER & STEP-BY-STEP PLAYBACK
+    // =========================================================================
+    function executeCurrentAlgorithm(stepMode = false) {
+      stopPlayback();
+      state.color = document.getElementById('colorPicker').value;
+      document.getElementById('colorHexLabel').textContent = state.color.toUpperCase();
+
+      const clamp = (val) => Math.max(0, Math.min(state.gridSize - 1, parseInt(val, 10) || 0));
+      const x1 = clamp(document.getElementById('x1Input').value);
+      const y1 = clamp(document.getElementById('y1Input').value);
+      const x2 = clamp(document.getElementById('x2Input').value);
+      const y2 = clamp(document.getElementById('y2Input').value);
+
+      const algo = state.algorithm;
+      state.steps = [];
+      state.idealOverlay = null;
+
+      if (algo === 'point') {
+        state.steps = [{
+          k: 0,
+          px: x1,
+          py: y1,
+          decision: 'Direct frame-buffer write',
+          pixels: [{ x: x1, y: y1, color: state.color }]
+        }];
+        renderSetupEquations(`Single Pixel Plot at (${x1}, ${y1})`, `VRAM Address Offset = ((H - 1 - ${y1}) × ${state.gridSize} + ${x1}) × bytesPerPixel`);
+        updateStats(1, 'N/A', 'Direct Write', 'N/A');
+
+      } else if (algo === 'dda') {
+        const res = computeDDA(x1, y1, x2, y2);
+        state.steps = res.trace.map(s => ({
+          ...s,
+          pixels: s.pixels.map(p => ({ ...p, color: state.color }))
+        }));
+        state.idealOverlay = { type: 'line', x1, y1, x2, y2 };
+
+        const slopeStr = res.dx === 0 ? '∞ (Vertical)' : (res.dy / res.dx).toFixed(3);
+        renderSetupEquations(
+          `Δx = ${x2} - ${x1} = ${res.dx},  Δy = ${y2} - ${y1} = ${res.dy},  Steps = max(|Δx|,|Δy|) = ${res.steps}`,
+          `x_inc = Δx / Steps = ${res.xInc.toFixed(3)},   y_inc = Δy / Steps = ${res.yInc.toFixed(3)}`
+        );
+        updateStats(res.trace.length, slopeStr, 'Float + Round', 'N/A');
+
+      } else if (algo === 'bresenham') {
+        const res = computeBresenham(x1, y1, x2, y2);
+        state.steps = res.trace.map(s => ({
+          ...s,
+          pixels: s.pixels.map(p => ({ ...p, color: state.color }))
+        }));
+        state.idealOverlay = { type: 'line', x1, y1, x2, y2 };
+
+        const slopeStr = (x2 - x1) === 0 ? '∞ (Vertical)' : ((y2 - y1) / (x2 - x1)).toFixed(3);
+        const formulaLabel = res.isSteep ? 'Steep (|m|>1): p₀ = 2Δx - Δy' : 'Shallow (|m|≤1): p₀ = 2Δy - Δx';
+        document.getElementById('formulaBadge').textContent = formulaLabel;
+
+        renderSetupEquations(
+          `|Δx| = ${res.dx},  |Δy| = ${res.dy},  Slope Mode: ${res.isSteep ? 'Steep (Y-driving)' : 'Shallow (X-driving)'}`,
+          `Initial Decision Parameter p₀ = ${res.p0}`
+        );
+        updateStats(res.trace.length, slopeStr, 'Integer Only', 'N/A');
+
+      } else if (algo === 'compare') {
+        const ddaRes = computeDDA(x1, y1, x2, y2);
+        const bresRes = computeBresenham(x1, y1, x2, y2);
+        state.idealOverlay = { type: 'line', x1, y1, x2, y2 };
+
+        const maxLen = Math.max(ddaRes.trace.length, bresRes.trace.length);
+        const ddaSet = new Set(ddaRes.trace.map(s => `${s.px},${s.py}`));
+        const bresSet = new Set(bresRes.trace.map(s => `${s.px},${s.py}`));
+        let overlapCount = 0;
+        ddaSet.forEach(pt => { if (bresSet.has(pt)) overlapCount++; });
+
+        for (let i = 0; i < maxLen; i++) {
+          const dStep = ddaRes.trace[i];
+          const bStep = bresRes.trace[i];
+          const stepPixels = [];
+          if (dStep) stepPixels.push({ x: dStep.px, y: dStep.py, source: 'dda', color: '#fbbf24' });
+          if (bStep) stepPixels.push({ x: bStep.px, y: bStep.py, source: 'bres', color: '#38bdf8' });
+
+          state.steps.push({
+            k: i,
+            ddaCoord: dStep ? `(${dStep.px}, ${dStep.py})` : '-',
+            bresCoord: bStep ? `(${bStep.px}, ${bStep.py})` : '-',
+            p: bStep ? bStep.p : '-',
+            match: (dStep && bStep && dStep.px === bStep.px && dStep.py === bStep.py) ? 'MATCH' : 'DIFF',
+            pixels: stepPixels
+          });
+        }
+
+        const slopeStr = (x2 - x1) === 0 ? '∞' : ((y2 - y1) / (x2 - x1)).toFixed(3);
+        document.getElementById('formulaBadge').textContent = 'Split-Cell Visual Diff';
+        renderSetupEquations(
+          `Comparing DDA (Amber) vs. Bresenham (Cyan) from (${x1},${y1}) to (${x2},${y2})`,
+          `Total Plotted: ${maxLen} steps | Exact Pixel Overlap: ${overlapCount}/${maxLen} (${Math.round((overlapCount/maxLen)*100)}%)`
+        );
+        updateStats(maxLen, slopeStr, 'Float vs Int', `${overlapCount}/${maxLen} Match`);
+
+      } else if (algo === 'circle') {
+        const xc = clamp(document.getElementById('xcInput').value);
+        const yc = clamp(document.getElementById('ycInput').value);
+        const r = Math.max(1, Math.min(Math.floor(state.gridSize / 2), parseInt(document.getElementById('radiusInput').value, 10) || 8));
+        const useOctantColors = document.getElementById('octantColorToggle').checked;
+
+        const res = computeMidpointCircle(xc, yc, r);
+        state.idealOverlay = { type: 'circle', xc, yc, r };
+
+        state.steps = res.trace.map(s => ({
+          ...s,
+          pixels: s.pixels.map(p => ({
+            x: p.x,
+            y: p.y,
+            oct: p.oct,
+            color: useOctantColors ? OCTANT_COLORS[p.oct] : state.color
+          }))
+        }));
+
+        const uniqueCoords = new Set();
+        state.steps.forEach(s => s.pixels.forEach(p => {
+          if (p.x >= 0 && p.x < state.gridSize && p.y >= 0 && p.y < state.gridSize) {
+            uniqueCoords.add(`${p.x},${p.y}`);
+          }
+        }));
+
+        document.getElementById('formulaBadge').textContent = 'p₀ = 1 - r (8-Octant)';
+        renderSetupEquations(
+          `Center (${xc}, ${yc}), Radius r = ${r}, Start Octant-1 Point = (0, ${r})`,
+          `Initial Decision p₀ = 1 - ${r} = ${res.p0} | ${res.trace.length} iterations → ${uniqueCoords.size} unique pixels`
+        );
+        updateStats(uniqueCoords.size, `R = ${r}`, 'Integer + 8-Sym', '8× Speedup');
+
+      } else if (algo === 'rectangle') {
+        // Build 4 corner vertices from opposite corners (x1, y1) and (x2, y2)
+        const minX = Math.min(x1, x2), maxX = Math.max(x1, x2);
+        const minY = Math.min(y1, y2), maxY = Math.max(y1, y2);
+        const rectVerts = [
+          { x: minX, y: minY },
+          { x: maxX, y: minY },
+          { x: maxX, y: maxY },
+          { x: minX, y: maxY }
+        ];
+        const fillRect = document.getElementById('rectFillToggle').checked;
+        const res = computePolygon(rectVerts, fillRect);
+        state.idealOverlay = { type: 'polygon', vertices: rectVerts };
+
+        state.steps = res.trace.map(s => ({
+          ...s,
+          pixels: s.pixels.map(p => ({
+            x: p.x,
+            y: p.y,
+            color: p.isEdge ? state.color : adjustColorAlpha(state.color, 0.55)
+          }))
+        }));
+
+        const uniqueCoords = new Set();
+        state.steps.forEach(s => s.pixels.forEach(p => uniqueCoords.add(`${p.x},${p.y}`)));
+
+        const wRect = maxX - minX + 1;
+        const hRect = maxY - minY + 1;
+        document.getElementById('formulaBadge').textContent = '4-Edge Bresenham + Fill';
+        renderSetupEquations(
+          `Rectangle Corners: (${minX},${minY}) to (${maxX},${maxY}) → Size: ${wRect} × ${hRect} px`,
+          `Mode: ${fillRect ? '4 Bresenham Edges + Scanline Interior Fill' : '4-Edge Bresenham Outline Only'}`
+        );
+        updateStats(uniqueCoords.size, `${wRect}×${hRect}`, '4-Edge Int', 'Axis-Aligned');
+
+      } else if (algo === 'polygon') {
+        const rawText = document.getElementById('polyVerticesInput').value.trim();
+        const vertices = rawText.split('\n').map(line => {
+          const parts = line.split(',').map(n => clamp(n.trim()));
+          return parts.length >= 2 && !isNaN(parts[0]) && !isNaN(parts[1]) ? { x: parts[0], y: parts[1] } : null;
+        }).filter(Boolean);
+
+        const fillInterior = document.getElementById('scanlineFillToggle').checked;
+        const res = computePolygon(vertices, fillInterior);
+        state.idealOverlay = { type: 'polygon', vertices };
+
+        state.steps = res.trace.map(s => ({
+          ...s,
+          pixels: s.pixels.map(p => ({
+            x: p.x,
+            y: p.y,
+            color: p.isEdge ? state.color : adjustColorAlpha(state.color, 0.55)
+          }))
+        }));
+
+        const uniqueCoords = new Set();
+        state.steps.forEach(s => s.pixels.forEach(p => uniqueCoords.add(`${p.x},${p.y}`)));
+
+        document.getElementById('formulaBadge').textContent = 'Edge + Scanline Fill';
+        renderSetupEquations(
+          `Polygon Vertices (${vertices.length}): ${vertices.map(v => `(${v.x},${v.y})`).join(' → ')}`,
+          `Mode: ${fillInterior ? 'Boundary Rasterization + Active-Edge Scanline Fill' : 'Wireframe Boundary Only'}`
+        );
+        updateStats(uniqueCoords.size, `${vertices.length} Verts`, 'Scanline Int', 'Closed Poly');
+      }
+
+      updateLegend();
+      renderStepTable();
+      try {
+        const cc = (id) => clamp(document.getElementById(id).value);
+        updateAccuracy(algo, x1, y1, x2, y2, algo === 'circle' ? cc('xcInput') : 0, algo === 'circle' ? cc('ycInput') : 0,
+          algo === 'circle' ? Math.max(1, Math.min(Math.floor(state.gridSize / 2), parseInt(document.getElementById('radiusInput').value, 10) || 8)) : 0);
+      } catch (e) { console.error(e); }
+
+      if (stepMode) {
+        state.currentStepIndex = 0;
+        applyStepsUpTo(0);
+      } else {
+        state.currentStepIndex = state.steps.length;
+        applyStepsUpTo(state.steps.length);
+      }
+    }
+
+    function applyStepsUpTo(limit) {
+      state.pixels.clear();
+
+      for (let i = 0; i < limit && i < state.steps.length; i++) {
+        const step = state.steps[i];
+        step.pixels.forEach(p => {
+          if (p.x < 0 || p.x >= state.gridSize || p.y < 0 || p.y >= state.gridSize) return;
+          const key = `${p.x},${p.y}`;
+          const existing = state.pixels.get(key);
+
+          if (state.algorithm === 'compare' && existing) {
+            // Merge DDA and Bresenham into a split cell
+            if (existing.source !== p.source) {
+              state.pixels.set(key, {
+                color: '#fbbf24',
+                secondaryColor: '#38bdf8',
+                isSplit: true
+              });
+            }
+          } else {
+            state.pixels.set(key, {
+              color: p.color,
+              source: p.source || 'single',
+              isSplit: false
+            });
+          }
+        });
+      }
+
+      document.getElementById('stepCounterLabel').textContent = `Step ${Math.min(limit, state.steps.length)} / ${state.steps.length}`;
+      document.getElementById('metricsSummary').innerHTML = `Active Buffer: <span class="text-cyan-400 font-bold">${state.pixels.size}</span> px`;
+      highlightCurrentTableRow(limit - 1);
+      renderGrid();
+      updateVramHexDump();
+    }
+
+    // Playback controls
+    function resetPlayback() {
+      stopPlayback();
+      state.currentStepIndex = 0;
+      applyStepsUpTo(0);
+    }
+
+    function stepForward() {
+      stopPlayback();
+      if (state.currentStepIndex < state.steps.length) {
+        state.currentStepIndex++;
+        applyStepsUpTo(state.currentStepIndex);
+      }
+    }
+
+    function togglePlayPlayback() {
+      if (state.isPlaying) {
+        stopPlayback();
+        return;
+      }
+      if (state.currentStepIndex >= state.steps.length) {
+        state.currentStepIndex = 0;
+      }
+      state.isPlaying = true;
+      document.getElementById('playPauseBtn').textContent = '⏸ Pause';
+
+      state.playTimer = setInterval(() => {
+        if (state.currentStepIndex < state.steps.length) {
+          state.currentStepIndex++;
+          applyStepsUpTo(state.currentStepIndex);
+        } else {
+          stopPlayback();
+        }
+      }, 140);
+    }
+
+    function stopPlayback() {
+      state.isPlaying = false;
+      if (state.playTimer) {
+        clearInterval(state.playTimer);
+        state.playTimer = null;
+      }
+      const btn = document.getElementById('playPauseBtn');
+      if (btn) btn.textContent = '▶ Play';
+    }
+
+    function clearCanvas() {
+      stopPlayback();
+      state.pixels.clear();
+      state.steps = [];
+      state.idealOverlay = null;
+      state.currentStepIndex = 0;
+      document.getElementById('stepCounterLabel').textContent = 'Step 0 / 0';
+      document.getElementById('metricsSummary').innerHTML = `Active Buffer: <span class="text-cyan-400 font-bold">0</span> px`;
+      document.getElementById('stepTableBody').innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-500">Frame buffer cleared. Enter coordinates or pick a test case.</td></tr>`;
+      renderGrid();
+      updateVramHexDump();
+    }
+
+    // =========================================================================
+    // CANVAS RENDERING ENGINE (HIGH-DPI PIXEL GRID + AXES + IDEAL VECTOR)
+    // =========================================================================
+    // =========================================================================
+    // WEBGL2 PIXEL RENDERER (frame buffer cells drawn as triangles on the GPU)
+    // =========================================================================
+    const GL = { ok: false };
+    (function initGL() {
+      const c = document.getElementById('glCanvas');
+      const gl = c && c.getContext('webgl2', { antialias: false });
+      if (!gl) { if (c) c.style.display = 'none'; return; }
+      const VS = `#version 300 es
+        in vec2 a_pos; in vec4 a_col; uniform vec2 u_size; out vec4 v_col;
+        void main(){ v_col = a_col;
+          gl_Position = vec4(a_pos.x/u_size.x*2.-1., 1.-a_pos.y/u_size.y*2., 0., 1.); }`;
+      const FS = `#version 300 es
+        precision mediump float; in vec4 v_col; out vec4 o;
+        void main(){ o = v_col; }`;
+      const mk = (t, s) => { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h);
+        if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(h)); return h; };
+      try {
+        const p = gl.createProgram();
+        gl.attachShader(p, mk(gl.VERTEX_SHADER, VS)); gl.attachShader(p, mk(gl.FRAGMENT_SHADER, FS));
+        gl.linkProgram(p);
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+        GL.gl = gl; GL.c = c; GL.p = p; GL.buf = gl.createBuffer();
+        GL.uSize = gl.getUniformLocation(p, 'u_size');
+        GL.aPos = gl.getAttribLocation(p, 'a_pos'); GL.aCol = gl.getAttribLocation(p, 'a_col');
+        GL.tmp = document.createElement('canvas'); GL.tmp.width = GL.tmp.height = 1;
+        GL.tctx = GL.tmp.getContext('2d', { willReadFrequently: true });
+        GL.cache = new Map(); GL.ok = true;
+      } catch (e) { console.error('WebGL init failed, using 2D fallback:', e); c.style.display = 'none'; }
+    })();
+
+    function cssToRGBA(col) {            // any CSS colour -> [r,g,b,a] in 0..1
+      if (GL.cache.has(col)) return GL.cache.get(col);
+      GL.tctx.clearRect(0, 0, 1, 1); GL.tctx.fillStyle = col; GL.tctx.fillRect(0, 0, 1, 1);
+      const d = GL.tctx.getImageData(0, 0, 1, 1).data;
+      const v = [d[0] / 255, d[1] / 255, d[2] / 255, d[3] / 255];
+      GL.cache.set(col, v); return v;
+    }
+
+    function drawPixelsGL(size, dpr, ox, oy, cell, N) {
+      const gl = GL.gl, c = GL.c;
+      c.width = size * dpr; c.height = size * dpr;
+      gl.viewport(0, 0, c.width, c.height);
+      gl.clearColor(9 / 255, 13 / 255, 22 / 255, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      const v = [];
+      const tri = (ax, ay, bx, by, cx, cy, col) => v.push(ax, ay, ...col, bx, by, ...col, cx, cy, ...col);
+      state.pixels.forEach((px, key) => {
+        const [gx, gy] = key.split(',').map(Number);
+        const x = ox + gx * cell, y = oy + (N - 1 - gy) * cell, x2 = x + cell, y2 = y + cell;
+        const c1 = cssToRGBA(px.color);
+        if (px.isSplit) {                       // DDA = top-left triangle, Bresenham = bottom-right
+          tri(x, y, x2, y, x, y2, c1);
+          tri(x2, y, x2, y2, x, y2, cssToRGBA(px.secondaryColor));
+        } else {                                // full cell = 2 triangles
+          tri(x, y, x2, y, x, y2, c1); tri(x2, y, x2, y2, x, y2, c1);
+        }
+      });
+      if (!v.length) return;
+      gl.useProgram(GL.p); gl.uniform2f(GL.uSize, size, size);
+      gl.bindBuffer(gl.ARRAY_BUFFER, GL.buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.DYNAMIC_DRAW);
+      gl.enableVertexAttribArray(GL.aPos); gl.vertexAttribPointer(GL.aPos, 2, gl.FLOAT, false, 24, 0);
+      gl.enableVertexAttribArray(GL.aCol); gl.vertexAttribPointer(GL.aCol, 4, gl.FLOAT, false, 24, 8);
+      gl.drawArrays(gl.TRIANGLES, 0, v.length / 6);
+    }
+
+    // =========================================================================
+    // ACCURACY & SPEED (added): max/mean distance from the ideal shape, time per call
+    // =========================================================================
+    function perfLine(pts, x1, y1, x2, y2) {
+      const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+      let mx = 0, sum = 0;
+      pts.forEach(p => { const d = len ? Math.abs(dy * (p.x - x1) - dx * (p.y - y1)) / len : 0; mx = Math.max(mx, d); sum += d; });
+      return { max: mx, mean: sum / pts.length };
+    }
+    function microsec(fn) { const R = 3000, t = performance.now(); for (let i = 0; i < R; i++) fn(); return (performance.now() - t) * 1000 / R; }
+
+    function updateAccuracy(algo, x1, y1, x2, y2, xc, yc, r) {
+      const box = document.getElementById('accuracyBody'); if (!box) return;
+      const row = (n, px, t, mx, mean) => `<tr class="border-t border-slate-800"><td class="py-1 text-left">${n}</td><td>${px}</td><td>${t.toFixed(2)}</td><td>${mx.toFixed(3)}</td><td>${mean.toFixed(3)}</td></tr>`;
+      let html = '', note = '';
+      if (algo === 'dda' || algo === 'bresenham' || algo === 'compare') {
+        const list = algo === 'compare' ? ['dda', 'bresenham'] : [algo];
+        const sets = {};
+        list.forEach(a => {
+          const f = a === 'dda' ? computeDDA : computeBresenham;
+          const res = f(x1, y1, x2, y2), pts = res.trace.map(s => ({ x: s.px, y: s.py }));
+          sets[a] = new Set(pts.map(p => p.x + ',' + p.y));
+          const e = perfLine(pts, x1, y1, x2, y2);
+          html += row(a === 'dda' ? 'DDA' : 'Bresenham', pts.length, microsec(() => f(x1, y1, x2, y2)), e.max, e.mean);
+        });
+        if (list.length === 2) {
+          const u = new Set([...sets.dda, ...sets.bresenham]);
+          const diff = [...u].filter(k => !(sets.dda.has(k) && sets.bresenham.has(k))).length;
+          note = `Pixels that differ between DDA and Bresenham: ${diff} of ${u.size}.`;
+        }
+      } else if (algo === 'circle') {
+        const res = computeMidpointCircle(xc, yc, r);
+        const pts = new Map(); res.trace.forEach(s => s.pixels.forEach(p => pts.set(p.x + ',' + p.y, p)));
+        let mx = 0, sum = 0; pts.forEach(p => { const d = Math.abs(Math.hypot(p.x - xc, p.y - yc) - r); mx = Math.max(mx, d); sum += d; });
+        html = row('Midpoint circle', pts.size, microsec(() => computeMidpointCircle(xc, yc, r)), mx, sum / pts.size);
+        note = `Only ${res.trace.length} first-octant points were calculated; 8-way symmetry mirrors the rest.`;
+      } else { html = ''; note = 'Accuracy table applies to line and circle algorithms.'; }
+      box.innerHTML = html; document.getElementById('accuracyNote').textContent = note;
+    }
+
+    function renderGrid() {
+      const container = document.getElementById('canvasContainer');
+      const dpr = window.devicePixelRatio || 1;
+      const size = container.clientWidth;
+      if (size === 0) return;
+
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Clear background
+      if (GL.ok) { ctx.clearRect(0, 0, size, size); }
+      else { ctx.fillStyle = '#090d16'; ctx.fillRect(0, 0, size, size); }
+
+      const pad = 26;
+      const drawSize = size - pad * 1.4;
+      const N = state.gridSize;
+      const cellSize = drawSize / N;
+      const originX = pad;
+      const originY = pad * 0.4;
+
+      const showGridLines = document.getElementById('showGridLinesToggle').checked;
+      const showIdeal = document.getElementById('showIdealToggle').checked;
+
+      // 1. Draw Pixel Cells from Frame Buffer (WebGL2: every pixel = 2 triangles in a vertex buffer)
+      if (GL.ok) drawPixelsGL(size, dpr, originX, originY, cellSize, N);
+      for (let gx = 0; gx < N; gx++) {
+        for (let gy = 0; gy < N; gy++) {
+          const screenX = originX + gx * cellSize;
+          // Invert Y so (0,0) is at bottom-left Cartesian corner
+          const screenY = originY + (N - 1 - gy) * cellSize;
+          const key = `${gx},${gy}`;
+          const pxData = state.pixels.get(key);
+
+          if (pxData && !GL.ok) {
+            if (pxData.isSplit) {
+              // Top-left triangle: DDA (Amber)
+              ctx.fillStyle = pxData.color;
+              ctx.beginPath();
+              ctx.moveTo(screenX, screenY);
+              ctx.lineTo(screenX + cellSize, screenY);
+              ctx.lineTo(screenX, screenY + cellSize);
+              ctx.closePath();
+              ctx.fill();
+
+              // Bottom-right triangle: Bresenham (Cyan)
+              ctx.fillStyle = pxData.secondaryColor;
+              ctx.beginPath();
+              ctx.moveTo(screenX + cellSize, screenY);
+              ctx.lineTo(screenX + cellSize, screenY + cellSize);
+              ctx.lineTo(screenX, screenY + cellSize);
+              ctx.closePath();
+              ctx.fill();
+            } else {
+              ctx.fillStyle = pxData.color;
+              ctx.fillRect(screenX, screenY, cellSize, cellSize);
+            }
+          }
+
+          if (showGridLines) {
+            ctx.strokeStyle = 'rgba(51, 65, 85, 0.45)';
+            ctx.lineWidth = 0.75;
+            ctx.strokeRect(screenX, screenY, cellSize, cellSize);
+          }
+        }
+      }
+
+      // 2. Draw Outer Axis Border
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(originX, originY, drawSize, drawSize);
+
+      // 3. Draw Coordinate Axis Labels (Every 2, 4, or 8 units depending on grid size)
+      const labelStep = N <= 24 ? 2 : N <= 32 ? 4 : 8;
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+
+      for (let i = 0; i < N; i += labelStep) {
+        // X-axis bottom labels
+        const lx = originX + (i + 0.5) * cellSize;
+        ctx.fillText(i.toString(), lx, originY + drawSize + 5);
+      }
+
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      for (let j = 0; j < N; j += labelStep) {
+        // Y-axis left labels
+        const ly = originY + (N - 1 - j + 0.5) * cellSize;
+        ctx.fillText(j.toString(), originX - 5, ly);
+      }
+
+      // 4. Draw Ideal Continuous Mathematical Vector Overlay
+      if (showIdeal && state.idealOverlay) {
+        ctx.save();
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 4]);
+
+        const toScreenX = (gx) => originX + (gx + 0.5) * cellSize;
+        const toScreenY = (gy) => originY + (N - 1 - gy + 0.5) * cellSize;
+
+        const ov = state.idealOverlay;
+        if (ov.type === 'line') {
+          ctx.beginPath();
+          ctx.moveTo(toScreenX(ov.x1), toScreenY(ov.y1));
+          ctx.lineTo(toScreenX(ov.x2), toScreenY(ov.y2));
+          ctx.stroke();
+
+          // Endpoint markers
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(toScreenX(ov.x1), toScreenY(ov.y1), 3, 0, Math.PI * 2);
+          ctx.arc(toScreenX(ov.x2), toScreenY(ov.y2), 3, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (ov.type === 'circle') {
+          ctx.beginPath();
+          ctx.arc(toScreenX(ov.xc), toScreenY(ov.yc), ov.r * cellSize, 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (ov.type === 'polygon' && ov.vertices.length > 1) {
+          ctx.beginPath();
+          ctx.moveTo(toScreenX(ov.vertices[0].x), toScreenY(ov.vertices[0].y));
+          for (let i = 1; i < ov.vertices.length; i++) {
+            ctx.lineTo(toScreenX(ov.vertices[i].x), toScreenY(ov.vertices[i].y));
+          }
+          ctx.closePath();
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+
+    // =========================================================================
+    // STEP-BY-STEP MATH TABLE & SETUP RENDERING
+    // =========================================================================
+    function renderSetupEquations(line1, line2) {
+      document.getElementById('mathSetupBox').innerHTML = `
+        <div class="text-cyan-300">${line1}</div>
+        <div class="text-slate-400">${line2}</div>
+      `;
+    }
+
+    function updateStats(pixels, slope, mathType, overlap) {
+      document.getElementById('statPixels').textContent = pixels;
+      document.getElementById('statSlope').textContent = slope;
+      document.getElementById('statMathType').textContent = mathType;
+      document.getElementById('statOverlap').textContent = overlap;
+    }
+
+    function renderStepTable() {
+      const thead = document.getElementById('stepTableHead');
+      const tbody = document.getElementById('stepTableBody');
+      const algo = state.algorithm;
+
+      if (algo === 'dda') {
+        thead.innerHTML = `
+          <tr>
+            <th class="p-2">k</th>
+            <th class="p-2">x (float)</th>
+            <th class="p-2">y (float)</th>
+            <th class="p-2 text-cyan-300">Plotted (round)</th>
+          </tr>`;
+        tbody.innerHTML = state.steps.map((s, idx) => `
+          <tr id="stepRow-${idx}" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">${s.k}</td>
+            <td class="p-2">${s.xFloat}</td>
+            <td class="p-2">${s.yFloat}</td>
+            <td class="p-2 font-bold text-cyan-300">(${s.px}, ${s.py})</td>
+          </tr>`).join('');
+
+      } else if (algo === 'bresenham') {
+        thead.innerHTML = `
+          <tr>
+            <th class="p-2">k</th>
+            <th class="p-2 text-amber-300">pₖ</th>
+            <th class="p-2 text-cyan-300">Plot (x,y)</th>
+            <th class="p-2">Decision Rule</th>
+          </tr>`;
+        tbody.innerHTML = state.steps.map((s, idx) => `
+          <tr id="stepRow-${idx}" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">${s.k}</td>
+            <td class="p-2 font-bold ${s.p < 0 ? 'text-rose-400' : 'text-emerald-400'}">${s.p}</td>
+            <td class="p-2 font-bold text-cyan-300">(${s.px}, ${s.py})</td>
+            <td class="p-2 text-slate-400 text-[10px]">${s.decision}</td>
+          </tr>`).join('');
+
+      } else if (algo === 'compare') {
+        thead.innerHTML = `
+          <tr>
+            <th class="p-2">k</th>
+            <th class="p-2 text-amber-300">DDA</th>
+            <th class="p-2 text-cyan-300">Bresenham</th>
+            <th class="p-2">pₖ</th>
+            <th class="p-2">Status</th>
+          </tr>`;
+        tbody.innerHTML = state.steps.map((s, idx) => `
+          <tr id="stepRow-${idx}" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">${s.k}</td>
+            <td class="p-2 text-amber-300">${s.ddaCoord}</td>
+            <td class="p-2 text-cyan-300">${s.bresCoord}</td>
+            <td class="p-2 text-slate-300">${s.p}</td>
+            <td class="p-2 font-bold ${s.match === 'MATCH' ? 'text-emerald-400' : 'text-rose-400'}">${s.match}</td>
+          </tr>`).join('');
+
+      } else if (algo === 'circle') {
+        thead.innerHTML = `
+          <tr>
+            <th class="p-2">k</th>
+            <th class="p-2 text-amber-300">pₖ</th>
+            <th class="p-2 text-purple-300">Oct 1 (x,y)</th>
+            <th class="p-2">Next Decision</th>
+          </tr>`;
+        tbody.innerHTML = state.steps.map((s, idx) => `
+          <tr id="stepRow-${idx}" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">${s.k}</td>
+            <td class="p-2 font-bold ${s.p < 0 ? 'text-rose-400' : 'text-emerald-400'}">${s.p}</td>
+            <td class="p-2 font-bold text-purple-300">(${s.xOct1}, ${s.yOct1})</td>
+            <td class="p-2 text-slate-400 text-[10px]">${s.decision}</td>
+          </tr>`).join('');
+
+      } else {
+        thead.innerHTML = `
+          <tr>
+            <th class="p-2">Step</th>
+            <th class="p-2">Phase</th>
+            <th class="p-2 text-emerald-300">Coordinate</th>
+            <th class="p-2">Operation</th>
+          </tr>`;
+        tbody.innerHTML = state.steps.slice(0, 120).map((s, idx) => `
+          <tr id="stepRow-${idx}" class="hover:bg-slate-800/60 transition">
+            <td class="p-2 text-slate-400">${s.k}</td>
+            <td class="p-2 text-slate-300">${s.phase || 'Plot'}</td>
+            <td class="p-2 font-bold text-emerald-300">(${s.px}, ${s.py})</td>
+            <td class="p-2 text-slate-400 text-[10px]">${s.decision}</td>
+          </tr>`).join('');
+      }
+    }
+
+    function highlightCurrentTableRow(rowIdx) {
+      document.querySelectorAll('#stepTableBody tr').forEach(tr => {
+        tr.classList.remove('bg-cyan-500/20');
+      });
+      const activeRow = document.getElementById(`stepRow-${rowIdx}`);
+      if (activeRow) {
+        activeRow.classList.add('bg-cyan-500/20');
+      }
+    }
+
+    // =========================================================================
+    // FRAME-BUFFER & VRAM MEMORY CALCULATOR + HEX DUMP
+    // =========================================================================
+    function applyFbPreset() {
+      const val = document.getElementById('fbResPreset').value;
+      if (val === 'canvas') {
+        document.getElementById('fbWidthInput').value = state.gridSize;
+        document.getElementById('fbHeightInput').value = state.gridSize;
+      } else {
+        const [w, h] = val.split('x');
+        document.getElementById('fbWidthInput').value = w;
+        document.getElementById('fbHeightInput').value = h;
+      }
+      updateFrameBufferCalc();
+    }
+
+    function updateFrameBufferCalc() {
+      const w = Math.max(1, parseInt(document.getElementById('fbWidthInput').value, 10) || 1);
+      const h = Math.max(1, parseInt(document.getElementById('fbHeightInput').value, 10) || 1);
+      const bpp = parseInt(document.getElementById('fbBppSelect').value, 10) || 24;
+      const isDoubleBuffered = document.getElementById('doubleBufferToggle').checked;
+      const bufferMultiplier = isDoubleBuffered ? 2 : 1;
+
+      const totalBits = w * h * bpp * bufferMultiplier;
+      const totalBytes = totalBits / 8;
+      const kb = totalBytes / 1024;
+      const mb = kb / 1024;
+
+      document.getElementById('fbEquationText').textContent = isDoubleBuffered
+        ? `(${w.toLocaleString()} × ${h.toLocaleString()} × ${bpp} bits ÷ 8) × 2 Buffers`
+        : `${w.toLocaleString()} × ${h.toLocaleString()} × ${bpp} bits ÷ 8`;
+      document.getElementById('fbBytesOut').textContent = `${totalBytes.toLocaleString()} B`;
+      document.getElementById('fbKbOut').textContent = `${kb.toLocaleString(undefined, { maximumFractionDigits: 2 })} KB`;
+      document.getElementById('fbMbOut').textContent = `${mb.toLocaleString(undefined, { maximumFractionDigits: 3 })} MB`;
+
+      const singleMb = (w * h * bpp) / 8 / 1024 / 1024;
+      document.getElementById('fbDoubleBufferText').textContent = isDoubleBuffered
+        ? `Double Buffering Enabled: Front + Back Buffer (${singleMb.toLocaleString(undefined, { maximumFractionDigits: 3 })} MB per buffer)`
+        : `Single Buffer Active (Double Buffering would require ${(singleMb * 2).toLocaleString(undefined, { maximumFractionDigits: 3 })} MB)`;
+
+      updateVramHexDump();
+    }
+
+    function updateVramHexDump() {
+      const dumpBox = document.getElementById('vramHexDump');
+      if (!dumpBox) return;
+
+      const N = state.gridSize;
+      const bpp = parseInt(document.getElementById('fbBppSelect').value, 10) || 24;
+      const bytesPerPx = Math.max(1, Math.ceil(bpp / 8));
+      const rowsToShow = Math.min(N, 14);
+      const colsToShow = Math.min(N, 8);
+
+      let lines = [];
+      for (let row = 0; row < rowsToShow; row++) {
+        const gy = N - 1 - row;
+        const addr = (row * N) * bytesPerPx;
+        const addrHex = '0x' + addr.toString(16).toUpperCase().padStart(4, '0');
+        let byteTokens = [];
+
+        for (let col = 0; col < colsToShow; col++) {
+          const px = state.pixels.get(`${col},${gy}`);
+          if (px) {
+            const hex = px.color.replace('#', '').toUpperCase().slice(0, 6);
+            if (bpp === 1) byteTokens.push('<span class="text-cyan-300 font-bold">01</span>');
+            else if (bpp === 8) byteTokens.push('<span class="text-cyan-300 font-bold">FF</span>');
+            else byteTokens.push(`<span class="text-cyan-300 font-bold">${hex}</span>`);
+          } else {
+            if (bpp <= 8) byteTokens.push('<span class="text-slate-600">00</span>');
+            else byteTokens.push('<span class="text-slate-600">000000</span>');
+          }
+        }
+        lines.push(`<div><span class="text-amber-400">${addrHex}:</span> ${byteTokens.join(' ')} <span class="text-slate-600">...</span></div>`);
+      }
+
+      dumpBox.innerHTML = lines.join('');
+    }
+
+    function adjustColorAlpha(hex, alpha) {
+      const clean = hex.replace('#', '');
+      const r = parseInt(clean.substring(0, 2), 16);
+      const g = parseInt(clean.substring(2, 4), 16);
+      const b = parseInt(clean.substring(4, 6), 16);
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+  </script>
+
+</body></html>
