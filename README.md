@@ -4,7 +4,7 @@ Computer Graphics Practical Assessment, Question 01 (15 marks). Option A: JavaSc
 
 An interactive pixel-grid lab that draws points, lines, circles, rectangles and polygons using DDA, Bresenham and the midpoint circle algorithm. It shows a step-by-step calculation table, compares accuracy and speed, and calculates frame-buffer memory.
 
-Live demo: ADD YOUR GITHUB PAGES LINK HERE
+Live demo: https://piskygojo.github.io/raster-framebuffer-lab/
 
 ## Language and versions
 - JavaScript (ES2018+), HTML5, CSS (Tailwind utility styles, already inlined in the file)
